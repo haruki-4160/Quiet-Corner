@@ -1,0 +1,825 @@
+(() => {
+  const mount = document.querySelector('#scene');
+  const loading = document.querySelector('.loading');
+  const errorBox = document.querySelector('.scene-error');
+  const yearEl = document.querySelector('#year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  if (!mount || typeof THREE === 'undefined' || typeof THREE.OrbitControls !== 'function') {
+    if (errorBox) errorBox.hidden = false;
+    if (loading) loading.classList.add('done');
+    return;
+  }
+
+  const CONFIG = {
+    room: { width: 12, depth: 9, height: 6.5, floorZCenter: -0.5, wallThickness: 0.25 },
+    camera: {
+      fov: 40,
+      near: 0.1,
+      far: 80,
+      homePosition: new THREE.Vector3(10, 7.6, 12),
+      homeTarget: new THREE.Vector3(0, 1.9, -0.25)
+    },
+    moods: {
+      day: {
+        bg: '#e5e4d8',
+        fogNear: 16,
+        fogFar: 32,
+        sunIntensity: 1.8,
+        ambientIntensity: 0.9,
+        fillIntensity: 2.6,
+        windowColor: '#f4e6c8',
+        windowIntensity: 0.9,
+        pendantIntensity: 3.4,
+        stringIntensity: 1.3,
+        bulbEmissive: 1.25,
+        exposure: 1.12
+      },
+      evening: {
+        bg: '#2e3838',
+        fogNear: 13,
+        fogFar: 27,
+        sunIntensity: 0.32,
+        ambientIntensity: 0.52,
+        fillIntensity: 1.1,
+        windowColor: '#7d94a8',
+        windowIntensity: 0.35,
+        pendantIntensity: 5.4,
+        stringIntensity: 2.4,
+        bulbEmissive: 2.0,
+        exposure: 0.94
+      }
+    }
+  };
+
+  function createCanvasTexture(draw, repeats = [1, 1], size = 512) {
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    draw(ctx, size, size);
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(repeats[0], repeats[1]);
+    texture.encoding = THREE.sRGBEncoding;
+    return texture;
+  }
+
+  function createSignTexture(lines, opts = {}) {
+    const canvas = document.createElement('canvas');
+    canvas.width = opts.width || 1024;
+    canvas.height = opts.height || 512;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = opts.bg || '#f1e6ce';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.strokeStyle = opts.edge || '#98785b';
+    ctx.lineWidth = 16;
+    ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    lines.forEach((line, index) => {
+      ctx.fillStyle = index === 0 ? (opts.title || '#31533e') : (opts.sub || '#5e6758');
+      ctx.font = index === 0 ? '700 104px Georgia' : '500 36px Arial';
+      ctx.fillText(line, canvas.width / 2, canvas.height * (index === 0 ? 0.43 : 0.72));
+    });
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.encoding = THREE.sRGBEncoding;
+    return tex;
+  }
+
+  function createMaterials() {
+    const mats = {};
+    const addMat = (name, color, roughness = 0.85, extra = {}) => {
+      mats[name] = new THREE.MeshStandardMaterial({ color, roughness, ...extra });
+      return mats[name];
+    };
+
+    addMat('wall', '#e8dfcc');
+    addMat('trim', '#f5eddd');
+    addMat('wood', '#9a7758');
+    addMat('woodLight', '#bc9871');
+    addMat('floor', '#b79570');
+    addMat('floor2', '#c4a17a');
+    addMat('green', '#536d4d');
+    addMat('greenLight', '#7d9369');
+    addMat('skyBackdrop', '#d9e3d2', 0.95);
+    addMat('leaf', '#68855d');
+    addMat('leaf2', '#84976a');
+    addMat('pot', '#b8795c');
+    addMat('pot2', '#d2b38a');
+    addMat('chair', '#b77357');
+    addMat('chair2', '#c27d5e');
+    addMat('sage', '#78876c');
+    addMat('linen', '#e8d5b1');
+    addMat('rug', '#d9d0bc');
+    addMat('rugLine', '#b9b69f');
+    addMat('black', '#45483e');
+    addMat('brass', '#b9935a', 0.4, { metalness: 0.35 });
+    addMat('glass', '#bfdbd9', 0.25, { transparent: true, opacity: 0.5 });
+    addMat('bulb', '#fff0c4', 0.4, { emissive: '#ffc765', emissiveIntensity: 1.25 });
+    addMat('shade', '#373c35', 0.6, { side: THREE.DoubleSide });
+    addMat('roseFabric', '#bd806a', 1);
+    addMat('sageFabric', '#7e8c71', 1);
+
+    const plasterMap = createCanvasTexture((ctx, w, h) => {
+      ctx.fillStyle = '#dfd7c8';
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 12000; i++) {
+        const shade = Math.random() > 0.52 ? '255,250,239' : '107,96,79';
+        const alpha = Math.random() * 0.1;
+        ctx.fillStyle = `rgba(${shade},${alpha})`;
+        const r = 0.3 + Math.random() * 2.2;
+        ctx.beginPath();
+        ctx.ellipse(Math.random() * w, Math.random() * h, r * 2.8, r, Math.random() * Math.PI, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }, [3, 2]);
+
+    mats.wall.map = plasterMap;
+    mats.wall.bumpMap = plasterMap;
+    mats.wall.bumpScale = 0.055;
+    mats.wall.needsUpdate = true;
+
+    const sofaFabricMap = createCanvasTexture((ctx, w, h) => {
+      ctx.fillStyle = '#d5c2a9';
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(255,248,235,.18)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < w; i += 5) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + 16, h);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(92,76,60,.1)';
+      for (let i = 0; i < w; i += 6) {
+        ctx.beginPath();
+        ctx.moveTo(0, i);
+        ctx.lineTo(w, i + 11);
+        ctx.stroke();
+      }
+    }, [2, 2]);
+
+    mats.sofaFabric = new THREE.MeshStandardMaterial({
+      color: '#d7c3a8',
+      roughness: 1,
+      map: sofaFabricMap,
+      bumpMap: sofaFabricMap,
+      bumpScale: 0.025
+    });
+
+    return mats;
+  }
+
+  function createPrimitives(mats) {
+    const unitBoxGeo = new THREE.BoxGeometry(1, 1, 1);
+    const sphereGeos = new Map();
+    const cylinderGeos = new Map();
+
+    const resolveMat = (mat) => (typeof mat === 'string' ? mats[mat] : mat);
+
+    function box(parent, name, size, pos, material, cast = true, receive = true) {
+      const mesh = new THREE.Mesh(unitBoxGeo, resolveMat(material));
+      mesh.name = name;
+      mesh.scale.set(size[0], size[1], size[2]);
+      mesh.position.set(pos[0], pos[1], pos[2]);
+      mesh.castShadow = cast;
+      mesh.receiveShadow = receive;
+      parent.add(mesh);
+      return mesh;
+    }
+
+    function sphere(parent, name, size, pos, material, segments = 24, cast = true, receive = true) {
+      const rings = Math.max(10, Math.floor(segments * 0.65));
+      const key = `${segments}:${rings}`;
+      let geo = sphereGeos.get(key);
+      if (!geo) {
+        geo = new THREE.SphereGeometry(1, segments, rings);
+        sphereGeos.set(key, geo);
+      }
+      const mesh = new THREE.Mesh(geo, resolveMat(material));
+      mesh.name = name;
+      mesh.scale.set(size[0], size[1], size[2]);
+      mesh.position.set(pos[0], pos[1], pos[2]);
+      mesh.castShadow = cast;
+      mesh.receiveShadow = receive;
+      parent.add(mesh);
+      return mesh;
+    }
+
+    function cylinder(parent, name, top, bottom, height, pos, material, radial = 18, cast = true, receive = true) {
+      const key = `${top}:${bottom}:${height}:${radial}`;
+      let geo = cylinderGeos.get(key);
+      if (!geo) {
+        geo = new THREE.CylinderGeometry(top, bottom, height, radial);
+        cylinderGeos.set(key, geo);
+      }
+      const mesh = new THREE.Mesh(geo, resolveMat(material));
+      mesh.name = name;
+      mesh.position.set(pos[0], pos[1], pos[2]);
+      mesh.castShadow = cast;
+      mesh.receiveShadow = receive;
+      parent.add(mesh);
+      return mesh;
+    }
+
+    return { box, sphere, cylinder };
+  }
+
+  function buildRoomShell(room, p) {
+    const shell = new THREE.Group();
+    shell.name = 'RoomShell';
+    room.add(shell);
+
+    // Main floor: X [-6, 6], Z [-5, 4], top at Y = 0
+    p.box(shell, 'Warm wood floor', [12, 0.22, 9], [0, -0.11, -0.5], 'floor', false, true);
+
+    for (let row = 0; row < 12; row++) {
+      const z = -4.65 + row * 0.74;
+      p.box(shell, 'Floorboard seam', [11.95, 0.01, 0.012], [0, 0.004, z], 'woodLight', false, true);
+      const offset = row % 2 ? 0 : -1.4;
+      for (let col = -2; col <= 2; col++) {
+        p.box(shell, 'Plank join', [0.012, 0.01, 0.72], [col * 2.8 + offset, 0.004, z + 0.36], 'woodLight', false, true);
+      }
+    }
+
+    // Step-free accessible entrance ramp sloping cleanly downward from floor threshold (z=4, y=0) to ground (z=6.2, y=-0.22)
+    const rampGroup = new THREE.Group();
+    rampGroup.name = 'EntranceRamp';
+    const rampSlope = Math.atan2(0.22, 2.2);
+    const ramp = p.box(rampGroup, 'Step-free entrance ramp', [2.4, 0.1, 2.2], [0, -0.16, 5.1], 'woodLight', true, true);
+    ramp.rotation.x = rampSlope;
+    for (const sideX of [-1.16, 1.16]) {
+      const curb = p.box(rampGroup, 'Ramp edge curb', [0.08, 0.04, 2.2], [sideX, -0.095, 5.1], 'wood', true, true);
+      curb.rotation.x = rampSlope;
+    }
+    shell.add(rampGroup);
+
+    // Back wall (z in [-5.125, -4.875]) with window opening X [-3.95, -0.55], Y [2.1, 4.75]
+    p.box(shell, 'Back wall left panel', [2.175, 6.5, 0.25], [-5.0375, 3.25, -5.0], 'wall', false, true);
+    p.box(shell, 'Back wall right panel', [6.55, 6.5, 0.25], [2.725, 3.25, -5.0], 'wall', false, true);
+    p.box(shell, 'Back wall under window', [3.4, 2.1, 0.25], [-2.25, 1.05, -5.0], 'wall', false, true);
+    p.box(shell, 'Back wall over window', [3.4, 1.75, 0.25], [-2.25, 5.625, -5.0], 'wall', false, true);
+
+    // Left return wall (x in [-6.125, -5.875], z in [-5.0, +0.2]) + crisp cutaway edge caps
+    p.box(shell, 'Left return wall', [0.25, 6.5, 5.2], [-6.0, 3.25, -2.4], 'wall', false, true);
+    p.box(shell, 'Left wall end cap', [0.27, 6.5, 0.06], [-6.0, 3.25, 0.23], 'trim', false, true);
+    p.box(shell, 'Back wall end cap', [0.06, 6.5, 0.27], [6.03, 3.25, -5.0], 'trim', false, true);
+
+    // Flush skirting boards along interior faces
+    p.box(shell, 'Back skirting', [11.875, 0.22, 0.08], [0.0625, 0.11, -4.835], 'woodLight', false, true);
+    p.box(shell, 'Left skirting', [0.08, 0.22, 5.075], [-5.835, 0.11, -2.3375], 'woodLight', false, true);
+
+    // Cutaway ceiling perimeter beams + open joists grounding ceiling fan & pendant lamp
+    p.box(shell, 'Ceiling perimeter back beam', [12.15, 0.18, 0.3], [-0.06, 6.41, -4.85], 'woodLight', true, true);
+    p.box(shell, 'Ceiling perimeter left beam', [0.3, 0.18, 5.2], [-5.85, 6.41, -2.4], 'woodLight', true, true);
+    p.box(shell, 'Study ceiling joist', [0.22, 0.18, 5.15], [-3.6, 6.41, -2.275], 'woodLight', true, true);
+    p.box(shell, 'Lounge ceiling joist', [0.22, 0.18, 5.15], [1.25, 6.41, -2.275], 'woodLight', true, true);
+  }
+
+  function buildWindowAndGarden(room, p) {
+    const winGroup = new THREE.Group();
+    winGroup.name = 'WindowAndGarden';
+    room.add(winGroup);
+
+    // Window frame inside X [-3.95, -0.55], Y [2.1, 4.75]
+    p.box(winGroup, 'Window top frame', [3.56, 0.14, 0.2], [-2.25, 4.68, -4.88], 'trim');
+    p.box(winGroup, 'Window sill', [3.66, 0.16, 0.32], [-2.25, 2.15, -4.82], 'woodLight');
+    p.box(winGroup, 'Window left frame', [0.14, 2.45, 0.2], [-3.88, 3.42, -4.88], 'trim');
+    p.box(winGroup, 'Window right frame', [0.14, 2.45, 0.2], [-0.62, 3.42, -4.88], 'trim');
+    p.box(winGroup, 'Window center mullion', [0.08, 2.38, 0.14], [-2.25, 3.42, -4.88], 'trim');
+
+    // Left fixed casement pane (X [-3.81, -2.29])
+    p.box(winGroup, 'Fixed window glass', [1.44, 2.24, 0.03], [-3.05, 3.42, -4.88], 'glass', false, false);
+    p.box(winGroup, 'Fixed pane vertical bar', [0.06, 2.38, 0.09], [-3.05, 3.42, -4.88], 'trim');
+    p.box(winGroup, 'Fixed pane horizontal bar', [1.52, 0.06, 0.09], [-3.05, 3.42, -4.88], 'trim');
+
+    // Right open casement sash hinged at X = -2.21, spanning 1.52 wide
+    const openSash = new THREE.Group();
+    openSash.name = 'OpenWindowSash';
+    openSash.position.set(-2.21, 3.42, -4.84);
+    openSash.rotation.y = -0.58;
+    winGroup.add(openSash);
+
+    p.box(openSash, 'Open window glass', [1.4, 2.22, 0.03], [0.76, 0, 0], 'glass', false, false);
+    p.box(openSash, 'Open sash hinge stile', [0.07, 2.36, 0.09], [0.035, 0, 0.01], 'trim');
+    p.box(openSash, 'Open sash latch stile', [0.07, 2.36, 0.09], [1.485, 0, 0.01], 'trim');
+    p.box(openSash, 'Open sash top rail', [1.52, 0.07, 0.09], [0.76, 1.145, 0.01], 'trim');
+    p.box(openSash, 'Open sash bottom rail', [1.52, 0.07, 0.09], [0.76, -1.145, 0.01], 'trim');
+    p.box(openSash, 'Open sash crossbar', [1.38, 0.055, 0.08], [0.76, 0, 0.01], 'trim');
+    p.box(openSash, 'Window latch handle', [0.04, 0.14, 0.07], [1.44, -0.06, 0.08], 'brass');
+
+    // Exterior planter & taller garden foliage backdrop behind the window
+    p.box(winGroup, 'Exterior planter trough', [3.7, 0.35, 0.55], [-2.25, 1.92, -5.42], 'wood', false, true);
+    p.box(winGroup, 'Garden backdrop panel', [4.2, 3.2, 0.08], [-2.25, 3.4, -5.85], 'skyBackdrop', false, false);
+    p.box(winGroup, 'Garden hedge base', [3.9, 1.25, 0.25], [-2.25, 2.55, -5.65], 'greenLight', false, false);
+    for (let i = 0; i < 7; i++) {
+      p.sphere(
+        winGroup,
+        'Garden foliage',
+        [0.42, 0.45 + (i % 3) * 0.2, 0.26],
+        [-3.65 + i * 0.47, 2.35 + (i % 2) * 0.25, -5.46],
+        i % 2 ? 'leaf' : 'green',
+        14,
+        false,
+        false
+      );
+    }
+  }
+
+  function buildWallSign(room, p) {
+    const signGroup = new THREE.Group();
+    signGroup.name = 'WallSign';
+    room.add(signGroup);
+
+    p.box(signGroup, 'Sign board', [2.7, 1.15, 0.12], [2.05, 4.55, -4.81], 'woodLight');
+    const signPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.48, 0.93),
+      new THREE.MeshBasicMaterial({ map: createSignTexture(['Quiet Corner', 'RELAX · REFRESH · FOCUS']) })
+    );
+    signPlane.name = 'Sign face';
+    signPlane.position.set(2.05, 4.55, -4.745);
+    signGroup.add(signPlane);
+
+    for (const x of [0.83, 3.27]) {
+      for (const y of [4.15, 4.95]) {
+        p.sphere(signGroup, 'Sign screw', [0.032, 0.032, 0.02], [x, y, -4.74], 'brass', 10);
+      }
+    }
+  }
+
+  function buildBookcase(room, p) {
+    // Positioned cleanly in left corner X [-5.78, -4.12], completely clear of window frame (X >= -3.95)
+    const bookcase = new THREE.Group();
+    bookcase.name = 'StudyBookcase';
+    bookcase.position.set(-4.95, 0, -4.6);
+    room.add(bookcase);
+
+    const width = 1.66;
+    const height = 3.45;
+    const depth = 0.52;
+
+    // Grounded plinth and frame resting on Y = 0
+    p.box(bookcase, 'Bookcase plinth', [width - 0.04, 0.14, depth - 0.04], [0, 0.07, 0], 'wood');
+    p.box(bookcase, 'Bookcase backing', [width - 0.04, height - 0.14, 0.06], [0, height / 2 + 0.05, -depth / 2 + 0.03], 'wood');
+    p.box(bookcase, 'Bookcase left side', [0.09, height, depth], [-width / 2 + 0.045, height / 2, 0], 'wood');
+    p.box(bookcase, 'Bookcase right side', [0.09, height, depth], [width / 2 - 0.045, height / 2, 0], 'wood');
+
+    const shelfHeights = [0.18, 1.0, 1.82, 2.64, 3.4];
+    for (const y of shelfHeights) {
+      p.box(bookcase, 'Bookcase shelf', [width, 0.09, depth], [0, y, 0], 'woodLight');
+    }
+
+    const bookColors = ['chair', 'green', 'sage', 'woodLight', 'linen', 'pot'];
+    for (let row = 0; row < 3; row++) {
+      const shelfTop = shelfHeights[row] + 0.045;
+      let localX = -0.62;
+      for (let i = 0; i < 6; i++) {
+        const bookH = 0.4 + ((i * 5 + row * 3) % 4) * 0.09;
+        const tilt = i === 5 ? -0.14 : (i % 2 ? 0.03 : -0.025);
+        const book = p.box(
+          bookcase,
+          'Book',
+          [0.13, bookH, 0.3],
+          [localX, shelfTop + bookH / 2, 0.02],
+          bookColors[(i + row) % bookColors.length]
+        );
+        book.rotation.z = tilt;
+        localX += 0.23;
+      }
+    }
+
+    // Small shelf planter on top shelf (row 3)
+    const miniPotY = shelfHeights[3] + 0.045;
+    p.cylinder(bookcase, 'Shelf mini planter', 0.16, 0.12, 0.22, [0.35, miniPotY + 0.11, 0.02], 'pot2', 14);
+    p.sphere(bookcase, 'Shelf succulent', [0.18, 0.14, 0.16], [0.35, miniPotY + 0.27, 0.02], 'leaf2', 12);
+  }
+
+  function buildStudyZone(room, p) {
+    const study = new THREE.Group();
+    study.name = 'StudyZone';
+    room.add(study);
+
+    const tableX = -3.45;
+    const tableZ = -0.35;
+
+    // Study table (X [-4.725, -2.175], off the rug so all 4 legs sit evenly on wood floor)
+    p.box(study, 'Study table top', [2.55, 0.14, 1.35], [tableX, 1.14, tableZ], 'woodLight');
+    for (const dx of [-1.05, 1.05]) {
+      for (const dz of [-0.48, 0.48]) {
+        p.box(study, 'Study table leg', [0.095, 1.07, 0.095], [tableX + dx, 0.535, tableZ + dz], 'wood');
+      }
+    }
+
+    // Open book & bookmark resting flush on table top (y = 1.21)
+    p.box(study, 'Open book', [0.75, 0.036, 0.48], [tableX - 0.12, 1.228, tableZ + 0.02], 'linen');
+    for (let i = 0; i < 6; i++) {
+      p.box(study, 'Book page line', [0.58, 0.008, 0.012], [tableX - 0.12, 1.249, tableZ - 0.15 + i * 0.06], 'woodLight', false);
+    }
+
+    // Desktop phone charging station & warm mug
+    p.box(study, 'Phone charging station', [0.28, 0.045, 0.18], [tableX + 0.92, 1.232, tableZ + 0.05], 'black');
+    p.cylinder(study, 'Study mug', 0.09, 0.08, 0.18, [tableX - 0.85, 1.3, tableZ + 0.22], 'trim', 16);
+
+    // Cushioned study chair tucked cleanly on the -Z side facing the desk
+    const chair = new THREE.Group();
+    chair.name = 'StudyChair';
+    chair.position.set(tableX - 0.1, 0, tableZ - 1.08);
+    study.add(chair);
+
+    for (const dx of [-0.36, 0.36]) {
+      for (const dz of [-0.34, 0.34]) {
+        p.cylinder(chair, 'Study chair leg', 0.04, 0.03, 0.66, [dx, 0.33, dz], 'wood', 10);
+      }
+    }
+    p.box(chair, 'Study chair base', [0.84, 0.08, 0.8], [0, 0.69, 0], 'woodLight');
+    p.sphere(chair, 'Study chair cushion', [0.43, 0.1, 0.41], [0, 0.78, 0.02], 'sageFabric', 20);
+    for (const dx of [-0.36, 0.36]) {
+      p.box(chair, 'Study chair back post', [0.065, 0.82, 0.065], [dx, 1.1, -0.36], 'wood');
+    }
+    p.box(chair, 'Study chair backrest', [0.82, 0.42, 0.1], [0, 1.32, -0.34], 'sageFabric');
+
+    // Wall-mounted charging point flush on the left return wall (X = -5.875, Z = -0.45)
+    p.box(study, 'Charging point plate', [0.06, 0.48, 0.42], [-5.845, 1.15, -0.45], 'trim');
+    for (const dz of [-0.08, 0.08]) {
+      p.sphere(study, 'Outlet socket', [0.018, 0.036, 0.036], [-5.812, 1.19, -0.45 + dz], 'black', 10);
+    }
+    p.sphere(study, 'Charging status dot', [0.012, 0.018, 0.018], [-5.812, 1.03, -0.45], 'green', 10);
+  }
+
+  function buildLoungeZone(room, p) {
+    const lounge = new THREE.Group();
+    lounge.name = 'LoungeZone';
+    room.add(lounge);
+
+    // Striped area rug (X [-1.90, 4.10], Z [-1.80, 2.30])
+    p.box(lounge, 'Striped rug', [6.0, 0.035, 4.1], [1.1, 0.0175, 0.25], 'rug', false, true);
+    for (let x = -1.65; x <= 3.85; x += 0.55) {
+      p.box(lounge, 'Rug stripe', [0.026, 0.008, 4.0], [x, 0.038, 0.25], 'rugLine', false, true);
+    }
+
+    // Plush beanbag grouped so rotation rotates all cushions together
+    function addBeanbag(x, z, material, rotateY = 0) {
+      const bag = new THREE.Group();
+      bag.name = 'Beanbag';
+      bag.position.set(x, 0, z);
+      bag.rotation.y = rotateY;
+      lounge.add(bag);
+
+      const base = p.sphere(bag, 'Beanbag seat', [1.15, 0.62, 0.9], [0, 0.56, 0], material, 28);
+      base.rotation.z = -0.08;
+      const back = p.sphere(bag, 'Beanbag back cushion', [0.74, 0.68, 0.78], [-0.04, 0.96, -0.18], material, 26);
+      back.rotation.z = -0.12;
+      const pillow = p.sphere(bag, 'Beanbag pillow', [0.44, 0.18, 0.4], [0.08, 1.08, 0.28], 'linen', 20);
+      pillow.rotation.x = 0.28;
+    }
+
+    addBeanbag(-0.85, 0.88, 'chair', 0.34);
+
+    // Plush sofa with cleanly layered back frame, back cushions, seams, and throw pillows
+    const sofaX = 1.85;
+    const sofaZ = -0.75;
+    const sofa = new THREE.Group();
+    sofa.name = 'PlushSofa';
+    sofa.position.set(sofaX, 0, sofaZ);
+    lounge.add(sofa);
+
+    for (const fx of [-1.35, 1.35]) {
+      for (const fz of [-0.42, 0.42]) {
+        p.cylinder(sofa, 'Sofa wood foot', 0.075, 0.1, 0.26, [fx, 0.13, fz], 'wood', 12);
+      }
+    }
+
+    p.box(sofa, 'Sofa upholstered base', [3.65, 0.46, 1.38], [0, 0.47, 0], 'sofaFabric');
+    p.box(sofa, 'Sofa back frame', [3.6, 0.96, 0.32], [0, 1.15, -0.56], 'sofaFabric');
+    p.sphere(sofa, 'Sofa arm left', [0.38, 0.54, 0.7], [-1.66, 0.92, 0], 'sofaFabric', 26);
+    p.sphere(sofa, 'Sofa arm right', [0.38, 0.54, 0.7], [1.66, 0.92, 0], 'sofaFabric', 26);
+
+    for (const cx of [-0.95, 0, 0.95]) {
+      p.sphere(sofa, 'Sofa seat cushion', [0.6, 0.21, 0.54], [cx, 0.75, 0.08], 'sofaFabric', 26);
+      p.sphere(sofa, 'Sofa back cushion', [0.57, 0.43, 0.2], [cx, 1.24, -0.29], 'sofaFabric', 26);
+      p.box(sofa, 'Sofa cushion seam', [0.012, 0.34, 0.012], [cx, 1.24, -0.095], 'woodLight', false);
+    }
+
+    const leftPillow = p.sphere(sofa, 'Sage throw pillow', [0.3, 0.33, 0.17], [-0.96, 1.18, 0.02], 'sageFabric', 24);
+    leftPillow.rotation.set(-0.2, 0.22, -0.16);
+    const rightPillow = p.sphere(sofa, 'Terracotta throw pillow', [0.28, 0.32, 0.16], [0.96, 1.18, 0.02], 'roseFabric', 24);
+    rightPillow.rotation.set(-0.2, -0.22, 0.16);
+  }
+
+  function buildPlants(room, p) {
+    const plants = new THREE.Group();
+    plants.name = 'Plants';
+    room.add(plants);
+
+    function addPlant(x, z, scale = 1) {
+      const group = new THREE.Group();
+      group.name = 'PottedPlant';
+      group.position.set(x, 0, z);
+      group.scale.setScalar(scale);
+      plants.add(group);
+
+      p.cylinder(group, 'Terracotta planter', 0.35, 0.27, 0.55, [0, 0.275, 0], 'pot', 16);
+      p.cylinder(group, 'Planter rim', 0.37, 0.36, 0.06, [0, 0.53, 0], 'pot', 16);
+      p.cylinder(group, 'Soil', 0.3, 0.3, 0.035, [0, 0.55, 0], 'wood', 16);
+      p.cylinder(group, 'Plant stem', 0.025, 0.04, 0.82, [0, 0.94, 0], 'green', 8);
+
+      for (let i = 0; i < 8; i++) {
+        const angle = (i / 8) * Math.PI * 2;
+        const y = 0.85 + (i % 3) * 0.2;
+        const leaf = p.sphere(
+          group,
+          'Plant leaf',
+          [0.16, 0.42, 0.075],
+          [Math.cos(angle) * 0.25, y, Math.sin(angle) * 0.15],
+          i % 2 ? 'leaf' : 'leaf2',
+          14
+        );
+        leaf.rotation.z = Math.cos(angle) * 0.65;
+        leaf.rotation.x = Math.sin(angle) * 0.45;
+      }
+    }
+
+    addPlant(-5.2, -2.75, 1.25);
+    addPlant(5.05, -2.55, 1.5);
+    addPlant(4.65, 0.65, 0.9);
+    addPlant(-0.6, -4.15, 0.85);
+  }
+
+  function buildAtmosphereFixtures(room, p, mats) {
+    const fixtures = new THREE.Group();
+    fixtures.name = 'AtmosphereFixtures';
+    room.add(fixtures);
+
+    // Wall-mounted speaker shelf flush against back wall (z = -4.875)
+    p.box(fixtures, 'Speaker wall shelf', [1.2, 0.09, 0.52], [4.55, 2.05, -4.615], 'woodLight');
+    for (const bx of [4.15, 4.95]) {
+      p.box(fixtures, 'Shelf bracket', [0.07, 0.18, 0.32], [bx, 1.915, -4.715], 'wood');
+    }
+    p.box(fixtures, 'Music system', [0.5, 0.3, 0.32], [4.55, 2.245, -4.6], 'wood');
+    p.sphere(fixtures, 'Speaker cone', [0.11, 0.11, 0.025], [4.55, 2.245, -4.435], 'black', 16);
+    p.sphere(fixtures, 'Speaker indicator', [0.024, 0.024, 0.02], [4.74, 2.31, -4.42], 'bulb', 10);
+
+    // Pendant lamp mounted cleanly to the lounge ceiling joist at (1.25, 6.32, -1.4)
+    p.cylinder(fixtures, 'Pendant cable', 0.018, 0.018, 1.14, [1.25, 5.75, -1.4], 'black', 10);
+    const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.46, 0.34, 40, 1, true), mats.shade);
+    shade.name = 'Pendant shade';
+    shade.position.set(1.25, 5.18, -1.4);
+    shade.castShadow = true;
+    fixtures.add(shade);
+    p.cylinder(fixtures, 'Pendant rim', 0.46, 0.46, 0.06, [1.25, 5.0, -1.4], 'woodLight', 32);
+    p.sphere(fixtures, 'Pendant bulb', [0.19, 0.19, 0.19], [1.25, 4.87, -1.4], 'bulb', 18, false, false);
+
+    // Warm string lights mounted above the sign (y = 6.08 -> 5.48)
+    const cablePoints = [];
+    for (let i = 0; i <= 24; i++) {
+      const t = i / 24;
+      const x = -5.4 + 10.8 * t;
+      const y = 6.08 - Math.sin(t * Math.PI) * 0.6;
+      cablePoints.push(new THREE.Vector3(x, y, -4.62));
+    }
+    const cable = new THREE.Mesh(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cablePoints), 60, 0.02, 6, false),
+      mats.black
+    );
+    cable.name = 'String light cable';
+    fixtures.add(cable);
+
+    for (let i = 1; i < 18; i++) {
+      const t = i / 18;
+      const x = -5.4 + 10.8 * t;
+      const y = 6.08 - Math.sin(t * Math.PI) * 0.6;
+      p.cylinder(fixtures, 'Bulb socket', 0.036, 0.036, 0.1, [x, y - 0.06, -4.62], 'black', 8, false, false);
+      p.sphere(fixtures, 'String light bulb', [0.1, 0.1, 0.1], [x, y - 0.15, -4.62], 'bulb', 12, false, false);
+    }
+
+    // Ceiling fan mounted cleanly to the study ceiling joist at (-3.6, 6.32, -0.95)
+    const fanGroup = new THREE.Group();
+    fanGroup.name = 'CeilingFan';
+    fanGroup.position.set(-3.6, 0, -0.95);
+    fixtures.add(fanGroup);
+
+    p.cylinder(fanGroup, 'Fan stem', 0.035, 0.035, 0.64, [0, 6.0, 0], 'black', 12);
+    p.cylinder(fanGroup, 'Fan hub', 0.22, 0.22, 0.18, [0, 5.66, 0], 'woodLight', 20);
+    for (let i = 0; i < 3; i++) {
+      const bladePivot = new THREE.Group();
+      bladePivot.rotation.y = i * ((Math.PI * 2) / 3);
+      p.box(bladePivot, 'Ceiling fan blade', [1.35, 0.05, 0.25], [0.7, 5.68, 0], 'wood');
+      fanGroup.add(bladePivot);
+    }
+  }
+
+  function createLighting(scene, renderer, mats) {
+    const ambient = new THREE.HemisphereLight('#fff8e8', '#7e846d', CONFIG.moods.day.ambientIntensity);
+    scene.add(ambient);
+
+    const sun = new THREE.DirectionalLight('#fff1d2', CONFIG.moods.day.sunIntensity);
+    sun.position.set(-5, 8.5, 5);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.camera.left = -10;
+    sun.shadow.camera.right = 10;
+    sun.shadow.camera.top = 10;
+    sun.shadow.camera.bottom = -8;
+    sun.shadow.bias = -0.0005;
+    sun.shadow.radius = 4;
+    scene.add(sun);
+
+    const fill = new THREE.PointLight('#e2eddb', CONFIG.moods.day.fillIntensity, 15, 2);
+    fill.position.set(-2.2, 3.4, -2.4);
+    scene.add(fill);
+
+    const windowGlow = new THREE.DirectionalLight(CONFIG.moods.day.windowColor, CONFIG.moods.day.windowIntensity);
+    windowGlow.position.set(-2.2, 3.6, 1.5);
+    scene.add(windowGlow);
+
+    const pendantLight = new THREE.PointLight('#ffe2a9', CONFIG.moods.day.pendantIntensity, 13, 2);
+    pendantLight.position.set(1.25, 4.72, -1.4);
+    pendantLight.castShadow = true;
+    pendantLight.shadow.mapSize.set(512, 512);
+    pendantLight.shadow.bias = -0.001;
+    scene.add(pendantLight);
+
+    const stringLight = new THREE.PointLight('#ffe0a4', CONFIG.moods.day.stringIntensity, 12, 2);
+    stringLight.position.set(0, 5.1, -3.5);
+    scene.add(stringLight);
+
+    let activeMood = 'day';
+    const targetBg = new THREE.Color(CONFIG.moods.day.bg);
+    const targetWindowColor = new THREE.Color(CONFIG.moods.day.windowColor);
+
+    function setMood(mood) {
+      activeMood = mood === 'evening' ? 'evening' : 'day';
+      const preset = CONFIG.moods[activeMood];
+      targetBg.set(preset.bg);
+      targetWindowColor.set(preset.windowColor);
+    }
+
+    function update(dt, elapsed) {
+      const preset = CONFIG.moods[activeMood];
+      const blend = 1 - Math.exp(-dt * 4.5);
+      const pulse = Math.sin(elapsed * 0.7) * 0.6;
+
+      scene.background.lerp(targetBg, blend);
+      scene.fog.color.copy(scene.background);
+      scene.fog.near = THREE.MathUtils.lerp(scene.fog.near, preset.fogNear, blend);
+      scene.fog.far = THREE.MathUtils.lerp(scene.fog.far, preset.fogFar, blend);
+
+      sun.intensity = THREE.MathUtils.lerp(sun.intensity, preset.sunIntensity, blend);
+      ambient.intensity = THREE.MathUtils.lerp(ambient.intensity, preset.ambientIntensity, blend);
+      fill.intensity = THREE.MathUtils.lerp(fill.intensity, preset.fillIntensity, blend);
+      windowGlow.color.lerp(targetWindowColor, blend);
+      windowGlow.intensity = THREE.MathUtils.lerp(windowGlow.intensity, preset.windowIntensity, blend);
+
+      const basePendant = preset.pendantIntensity + pulse * 0.08;
+      const baseString = preset.stringIntensity + pulse * 0.04;
+      pendantLight.intensity = THREE.MathUtils.lerp(pendantLight.intensity, basePendant, blend);
+      stringLight.intensity = THREE.MathUtils.lerp(stringLight.intensity, baseString, blend);
+      mats.bulb.emissiveIntensity = THREE.MathUtils.lerp(mats.bulb.emissiveIntensity, preset.bulbEmissive, blend);
+      renderer.toneMappingExposure = THREE.MathUtils.lerp(renderer.toneMappingExposure, preset.exposure, blend);
+    }
+
+    return { setMood, update };
+  }
+
+  try {
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(CONFIG.moods.day.bg);
+    scene.fog = new THREE.Fog(CONFIG.moods.day.bg, CONFIG.moods.day.fogNear, CONFIG.moods.day.fogFar);
+
+    const camera = new THREE.PerspectiveCamera(
+      CONFIG.camera.fov,
+      1,
+      CONFIG.camera.near,
+      CONFIG.camera.far
+    );
+    camera.position.copy(CONFIG.camera.homePosition);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = CONFIG.moods.day.exposure;
+    mount.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.target.copy(CONFIG.camera.homeTarget);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.minDistance = 8;
+    controls.maxDistance = 21;
+    controls.minPolarAngle = 0.38;
+    controls.maxPolarAngle = Math.PI * 0.47;
+    controls.minAzimuthAngle = -Math.PI * 0.48;
+    controls.maxAzimuthAngle = Math.PI * 0.48;
+    controls.update();
+
+    const mats = createMaterials();
+    const primitives = createPrimitives(mats);
+
+    const room = new THREE.Group();
+    room.name = 'QuietCornerRoom';
+    scene.add(room);
+
+    buildRoomShell(room, primitives);
+    buildWindowAndGarden(room, primitives);
+    buildWallSign(room, primitives);
+    buildBookcase(room, primitives);
+    buildStudyZone(room, primitives);
+    buildLoungeZone(room, primitives);
+    buildPlants(room, primitives);
+    buildAtmosphereFixtures(room, primitives, mats);
+
+    const lighting = createLighting(scene, renderer, mats);
+
+    function resize() {
+      const width = mount.clientWidth || 1;
+      const height = mount.clientHeight || 1;
+      renderer.setSize(width, height, false);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+    }
+
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(mount);
+    resize();
+
+    const dayButton = document.querySelector('[data-mood="day"]');
+    const softButton = document.querySelector('[data-mood="evening"]');
+    const resetButton = document.querySelector('.reset-control');
+
+    function updateMoodUI(mood) {
+      const soft = mood === 'evening';
+      lighting.setMood(mood);
+      if (dayButton) {
+        dayButton.classList.toggle('active', !soft);
+        dayButton.setAttribute('aria-pressed', String(!soft));
+      }
+      if (softButton) {
+        softButton.classList.toggle('active', soft);
+        softButton.setAttribute('aria-pressed', String(soft));
+      }
+    }
+
+    if (dayButton) dayButton.addEventListener('click', () => updateMoodUI('day'));
+    if (softButton) softButton.addEventListener('click', () => updateMoodUI('evening'));
+
+    if (document.documentElement.getAttribute('data-theme') === 'dark') {
+      updateMoodUI('evening');
+    }
+    window.addEventListener('quietcorner:themechange', (event) => {
+      const theme = event && event.detail ? event.detail.theme : 'light';
+      updateMoodUI(theme === 'dark' ? 'evening' : 'day');
+    });
+
+    let resettingCamera = false;
+    controls.addEventListener('start', () => {
+      resettingCamera = false;
+    });
+
+    if (resetButton) {
+      resetButton.addEventListener('click', () => {
+        resettingCamera = true;
+      });
+    }
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+
+      if (resettingCamera) {
+        const camBlend = 1 - Math.exp(-dt * 6);
+        camera.position.lerp(CONFIG.camera.homePosition, camBlend);
+        controls.target.lerp(CONFIG.camera.homeTarget, camBlend);
+        if (
+          camera.position.distanceToSquared(CONFIG.camera.homePosition) < 0.002 &&
+          controls.target.distanceToSquared(CONFIG.camera.homeTarget) < 0.002
+        ) {
+          camera.position.copy(CONFIG.camera.homePosition);
+          controls.target.copy(CONFIG.camera.homeTarget);
+          resettingCamera = false;
+        }
+      }
+
+      controls.update();
+      lighting.update(dt, clock.elapsedTime);
+      renderer.render(scene, camera);
+    }
+
+    animate();
+    requestAnimationFrame(() => {
+      if (loading) loading.classList.add('done');
+    });
+  } catch (error) {
+    console.error('Quiet Corner 3D scene failed to start:', error);
+    if (errorBox) errorBox.hidden = false;
+    if (loading) loading.classList.add('done');
+  }
+})();

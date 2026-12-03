@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2ea">
+  <meta name="description" content="Quiet Corner is a peaceful campus space where students can relax, refresh, read, and study.">
+  <title>Quiet Corner — Relax & Refresh</title>
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('quiet-corner-theme');
+        var theme = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="quiet-corners.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#home" aria-label="Quiet Corner home"><span class="mark">q<span>·</span></span> quiet corner</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#need">The need</a>
+      <a href="#design">The design</a>
+      <a href="#features">Features</a>
+      <a href="#feedback">Student feedback</a>
+      <a href="#report-feedback">Report &amp; Feedback</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">☾</span>
+        <span class="theme-label">Dark</span>
+      </button>
+      <a class="nav-cta" href="quiet-corners-3d.html">Step inside <span>↗</span></a>
+      <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <main id="home">
+    <section class="hero wrap">
+      <div class="hero-copy"><div class="kicker"><i></i> A PEACEFUL CAMPUS SPACE FOR STUDENTS</div>
+        <h1>A place to<br><em>relax & refresh.</em></h1>
+        <p class="hero-lede">A Quiet Corner gives students a comfortable place to rest between classes, clear their minds, read, or study in a calmer environment.</p>
+        <div class="hero-actions"><a class="button button-dark" href="quiet-corners-3d.html">Explore the 3D space <span>↗</span></a><a class="quiet-link" href="#design">See the design <span>↓</span></a></div>
+        <div class="hero-note"><span class="note-icon">✳</span><span>A little breathing room in a busy college day.<br><strong>Made for every student.</strong></span></div>
+      </div>
+      <div class="hero-visual" aria-label="Vintage hand-drawn sketch of a quiet campus reading and study corner">
+        <div class="torn-page torn-page-back" aria-hidden="true"></div>
+        <div class="torn-page torn-page-mid" aria-hidden="true"></div>
+        <div class="sun" aria-hidden="true"></div>
+        <div class="visual-label label-top">A SMALL PEACEFUL SPACE ON CAMPUS</div>
+        <div class="sketch-sheet">
+          <div class="room-scene">
+            <img class="room-sketch" src="quiet-corner-sketch.jpg" alt="Black and white pencil sketch of the Quiet Corner room featuring beanbags, a bookshelf, potted plants, a round table, warm string lights, and a Quiet Corner sign">
+            <span class="sketch-frame" aria-hidden="true"></span>
+          </div>
+          <span class="paper-tape tape-left" aria-hidden="true"></span>
+          <span class="paper-tape tape-right" aria-hidden="true"></span>
+        </div>
+        <div class="visual-caption"><span class="caption-dot"></span><span><strong>Quiet Corner</strong><small>A calm place to read, study, and recharge.</small></span><span class="caption-arrow">✳</span></div>
+        <span class="visual-spark spark-one" aria-hidden="true">✳</span><span class="visual-spark spark-two" aria-hidden="true">✦</span>
+      </div>
+      <div class="hero-foot"><span>QUIET CORNER — A PLACE TO RELAX & REFRESH</span><span>REST <b>·</b> READ <b>·</b> STUDY</span><span>01 / 06</span></div>
+    </section>
+
+    <section class="why section" id="need"><div class="wrap">
+      <div class="section-meta"><span>01 — THE NEED</span><span>Understanding the student experience</span></div>
+      <div class="why-grid"><h2>College life<br>can feel<br><em>overwhelming.</em></h2><div class="why-copy"><p class="large-copy">Students can feel stressed, distracted, or tired during college hours.</p><p>Academic pressure, assignments, examinations, and other activities can leave students looking for a quiet place to rest and concentrate. The root cause is simple: there are few peaceful spaces to pause between classes.</p><a class="text-arrow" href="#design">Our response: a quiet space <span>↘</span></a></div></div>
+      <div class="need-ribbon"><div><span class="ribbon-icon">◌</span><span><strong>Rest between classes</strong><small>A place to sit quietly and take a break.</small></span></div><div><span class="ribbon-icon">▤</span><span><strong>Read or study</strong><small>A calmer spot to focus on schoolwork.</small></span></div><div><span class="ribbon-icon">♡</span><span><strong>Refresh your mind</strong><small>Take a short break from a busy day.</small></span></div></div>
+    </div></section>
+
+    <section class="idea section" id="design"><div class="wrap idea-layout"><div class="idea-copy"><div class="section-meta"><span>02 — THE DESIGN</span><span>A simple, comfortable place to reset</span></div><h2>A calm corner<br>between <em>classes.</em></h2><p>Quiet Corner is designed as a peaceful, comfortable space where students can relax, refresh their minds, and spend a short break in a calmer environment.</p><div class="idea-points"><div><b>01</b><span><strong>Get comfortable</strong><small>Beanbags and comfortable chairs invite students to sit and unwind.</small></span></div><div><b>02</b><span><strong>Choose your moment</strong><small>Read, study at a table, listen to calming music, or simply relax.</small></span></div><div><b>03</b><span><strong>Feel refreshed</strong><small>Soft lighting, fresh air, and plants help the room feel peaceful.</small></span></div></div></div>
+      <div class="idea-art"><div class="concept-card"><div class="concept-heading"><span>THE QUIET CORNER</span><span>DESIGN CONCEPT / 01</span></div><div class="concept-room"><div class="concept-window"><span>FRESH AIR</span><i></i></div><div class="concept-shelf"><b>BOOKS</b><i></i><i></i><i></i></div><div class="concept-plant">✳<small>PLANTS</small></div><div class="concept-seat seat-one"><i></i></div><div class="concept-seat seat-two"><i></i></div><div class="concept-table"><i></i><b>STUDY TABLE</b></div><div class="concept-rug"></div></div><div class="concept-footer"><span>REST • READ • STUDY</span><span>CALM BY DESIGN</span></div></div><div class="floating-note"><span>☼</span><p><strong>A choice of calm.</strong><br>Music or quiet.</p></div></div></div></section>
+
+    <section class="model section" id="features"><div class="wrap"><div class="section-meta"><span>03 — THOUGHTFUL FEATURES</span><span>Comfort, focus, and choice</span></div><div class="model-heading"><h2>Made for a<br><em>gentler pause.</em></h2><p>Each detail supports a different way to use the space—whether a student needs to relax, read, or get some work done.</p></div><div class="model-cards"><article class="model-card card-terracotta"><span class="card-index">01 / COMFORT</span><span class="model-icon">⌒</span><h3>Find a seat<br>that suits you.</h3><p>A fluffy sofa, comfortable chairs, and beanbags make room for a proper break.</p><span class="card-deco">✳</span></article><article class="model-card card-sage"><span class="card-index">02 / FOCUS</span><span class="model-icon">▤</span><h3>Read, study,<br>recharge.</h3><p>A study table, bookshelves, books, and charging facilities support quiet work.</p><span class="card-deco">⌒</span></article><article class="model-card card-blue"><span class="card-index">03 / CALM</span><span class="model-icon">☼</span><h3>Settle into<br>the quiet.</h3><p>Soft lighting, plants, a fan and fresh air, and optional calming music shape the atmosphere.</p><span class="card-deco">✧</span></article></div><div class="model-note"><span>✳</span><p>Accessible entrance and a quiet option, designed for all students.</p><a href="quiet-corners-3d.html">Walk through the concept <b>↗</b></a></div></div></section>
+
+    <section class="impact section" id="feedback"><div class="wrap impact-layout"><div><div class="section-meta"><span>04 — TEST & FEEDBACK</span><span>Shaped by students in our class</span></div><h2>Listen.<br><em>Learn. Improve.</em></h2><p>The concept was tested with students in our class. We asked whether the space felt comfortable, whether they felt relaxed, and whether the music was helpful.</p><div class="impact-links"><a class="text-arrow" href="#report-feedback">File a report or suggest an improvement <span>↘</span></a><a class="text-arrow" href="#reflection">What we learned <span>↘</span></a></div></div><div class="impact-board"><div class="impact-top"><span>STUDENT FEEDBACK</span><span>DESIGN CHANGES</span></div><div class="impact-row"><span class="impact-symbol">⌒</span><div><strong>Make the chairs more comfortable</strong><small>Comfortable seating matters for a real break.</small></div><span class="impact-count">01</span></div><div class="impact-row"><span class="impact-symbol">♫</span><div><strong>Keep the music a little softer</strong><small>Calming music should stay gentle and optional.</small></div><span class="impact-count">02</span></div><div class="impact-row"><span class="impact-symbol">✿</span><div><strong>Add more plants</strong><small>Bring more greenery into the room.</small></div><span class="impact-count">03</span></div><div class="impact-foot"><span><i></i> Student-tested concept</span><span>Feedback → Improvements</span></div></div></div></section>
+
+    <section class="report-section section" id="report-feedback">
+      <div class="wrap">
+        <div class="section-meta"><span>05 — REPORT &amp; FEEDBACK</span><span>Complaints, issues &amp; improvement suggestions</span></div>
+        <div class="rf-header">
+          <div>
+            <h2>Report an issue.<br><em>Suggest better.</em></h2>
+          </div>
+          <p class="rf-intro">Notice noise, uncomfortable seating, or a broken outlet—or have an idea to make Quiet Corner calmer? Log a complaint or share an improvement suggestion in the live report board.</p>
+        </div>
+
+        <div class="rf-stats" aria-label="Report summary metrics">
+          <div class="rf-stat">
+            <span class="rf-stat-label">TOTAL SUBMISSIONS</span>
+            <strong class="rf-stat-value" id="rf-stat-total">0</strong>
+          </div>
+          <div class="rf-stat">
+            <span class="rf-stat-label">OPEN COMPLAINTS</span>
+            <strong class="rf-stat-value rf-stat-warn" id="rf-stat-complaints">0</strong>
+          </div>
+          <div class="rf-stat">
+            <span class="rf-stat-label">IMPROVEMENT IDEAS</span>
+            <strong class="rf-stat-value rf-stat-good" id="rf-stat-improvements">0</strong>
+          </div>
+          <div class="rf-stat">
+            <span class="rf-stat-label">AVG COMFORT RATING</span>
+            <strong class="rf-stat-value" id="rf-stat-rating">—</strong>
+          </div>
+        </div>
+
+        <div class="rf-grid">
+          <div class="rf-card rf-form-card">
+            <div class="rf-card-head">
+              <span>SUBMIT FEEDBACK</span>
+              <span>COMPLAINT OR IDEA</span>
+            </div>
+
+            <form id="rf-form" novalidate>
+              <div class="rf-type-switch" role="group" aria-label="Feedback type">
+                <button type="button" class="rf-type-btn is-active" data-rf-type="complaint" aria-pressed="true">
+                  <span class="rf-type-dot rf-dot-complaint" aria-hidden="true"></span>
+                  Report a Complaint
+                </button>
+                <button type="button" class="rf-type-btn" data-rf-type="improvement" aria-pressed="false">
+                  <span class="rf-type-dot rf-dot-improvement" aria-hidden="true"></span>
+                  Suggest Improvement
+                </button>
+              </div>
+
+              <div class="rf-row-two">
+                <label class="rf-field">
+                  <span>Category</span>
+                  <select id="rf-category" name="category">
+                    <option value="Seating &amp; Comfort">Seating &amp; Comfort</option>
+                    <option value="Noise &amp; Atmosphere">Noise &amp; Atmosphere</option>
+                    <option value="Lighting &amp; Air">Lighting &amp; Air</option>
+                    <option value="Study &amp; Charging">Study &amp; Charging</option>
+                    <option value="Plants &amp; Cleanliness">Plants &amp; Cleanliness</option>
+                    <option value="Accessibility &amp; Other">Accessibility &amp; Other</option>
+                  </select>
+                </label>
+
+                <label class="rf-field">
+                  <span>Area / Zone</span>
+                  <select id="rf-zone" name="zone">
+                    <option value="General Space">General Space</option>
+                    <option value="Sofa &amp; Beanbag Zone">Sofa &amp; Beanbag Zone</option>
+                    <option value="Study Table &amp; Charging">Study Table &amp; Charging</option>
+                    <option value="Window &amp; Bookshelf">Window &amp; Bookshelf</option>
+                    <option value="Speaker &amp; Lounge Wall">Speaker &amp; Lounge Wall</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="rf-row-two">
+                <label class="rf-field">
+                  <span id="rf-priority-label">Urgency</span>
+                  <select id="rf-priority" name="priority">
+                    <option value="Low">Low — minor inconvenience</option>
+                    <option value="Medium">Medium — affects comfort</option>
+                    <option value="Urgent">Urgent — safety or broken item</option>
+                  </select>
+                </label>
+
+                <div class="rf-field">
+                  <span>Comfort rating</span>
+                  <div class="rf-rating-wrap">
+                    <div class="rf-rating-stars" role="group" aria-label="Space comfort rating from 1 to 5">
+                      <button type="button" class="rf-star" data-rf-rating="1" aria-label="Rate 1 out of 5" aria-pressed="false">★</button>
+                      <button type="button" class="rf-star" data-rf-rating="2" aria-label="Rate 2 out of 5" aria-pressed="false">★</button>
+                      <button type="button" class="rf-star" data-rf-rating="3" aria-label="Rate 3 out of 5" aria-pressed="false">★</button>
+                      <button type="button" class="rf-star is-filled" data-rf-rating="4" aria-label="Rate 4 out of 5" aria-pressed="true">★</button>
+                      <button type="button" class="rf-star" data-rf-rating="5" aria-label="Rate 5 out of 5" aria-pressed="false">★</button>
+                    </div>
+                    <small class="rf-rating-caption" id="rf-rating-caption">4 / 5 — Calm &amp; comfortable</small>
+                  </div>
+                </div>
+              </div>
+
+              <label class="rf-field">
+                <span>Subject</span>
+                <input id="rf-title" name="title" type="text" maxlength="90" required placeholder="e.g., Study table lamp flickers or corner feels noisy">
+              </label>
+
+              <label class="rf-field">
+                <span>Details</span>
+                <textarea id="rf-details" name="details" rows="4" maxlength="600" required placeholder="Describe what happened, where in Quiet Corner, and how it affects students..."></textarea>
+              </label>
+
+              <div class="rf-author-row">
+                <label class="rf-field rf-author-field">
+                  <span>Your name or class</span>
+                  <input id="rf-author" name="author" type="text" maxlength="48" placeholder="Your name or class (optional)">
+                </label>
+                <label class="rf-anon-check">
+                  <input id="rf-anon" type="checkbox">
+                  <span>Post anonymously</span>
+                </label>
+              </div>
+
+              <div id="rf-form-status" class="rf-status-banner" role="status" aria-live="polite" hidden></div>
+
+              <div class="rf-form-actions">
+                <button type="submit" id="rf-submit" class="button button-dark">Submit Complaint</button>
+                <button type="button" id="rf-form-reset" class="rf-clear-btn">Clear form</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="rf-card rf-board-card">
+            <div class="rf-card-head">
+              <span>REPORT SECTION &amp; LOG</span>
+              <button type="button" id="rf-export" class="rf-export-btn">Download Report ↓</button>
+            </div>
+
+            <div class="rf-controls">
+              <div class="rf-filters" role="group" aria-label="Filter reports and suggestions">
+                <button type="button" class="rf-filter-btn is-active" data-rf-filter="all" aria-pressed="true">All <span class="rf-filter-count">0</span></button>
+                <button type="button" class="rf-filter-btn" data-rf-filter="complaint" aria-pressed="false">Complaints <span class="rf-filter-count">0</span></button>
+                <button type="button" class="rf-filter-btn" data-rf-filter="improvement" aria-pressed="false">Improvements <span class="rf-filter-count">0</span></button>
+                <button type="button" class="rf-filter-btn" data-rf-filter="open" aria-pressed="false">Open <span class="rf-filter-count">0</span></button>
+                <button type="button" class="rf-filter-btn" data-rf-filter="resolved" aria-pressed="false">Resolved <span class="rf-filter-count">0</span></button>
+              </div>
+              <div class="rf-search-row">
+                <input id="rf-search" type="search" aria-label="Search reports and feedback" placeholder="Search complaints or ideas...">
+                <select id="rf-sort" aria-label="Sort reports">
+                  <option value="newest">Newest first</option>
+                  <option value="top">Most supported</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="rf-list" class="rf-list" aria-live="polite"></div>
+
+            <div class="rf-board-foot">
+              <span id="rf-visible-count">Showing 0 of 0 entries</span>
+              <button type="button" id="rf-reset-demo" class="rf-reset-demo">Reset sample data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="join section" id="reflection"><div class="wrap join-inner"><div class="join-decoration">✳</div><div class="section-meta"><span>06 — REFLECTION</span><span>What we learned</span></div><h2>A better design<br>starts by <em>listening.</em></h2><p>Understanding students’ needs and testing the idea helped us improve the design. We want students to feel refreshed, motivated, and ready to continue their studies with a peaceful mind.</p><div class="join-actions"><a class="button button-light" href="quiet-corners-3d.html">Step inside the 3D concept <span>↗</span></a><a class="join-secondary" href="#home">Back to the beginning ↑</a></div><div class="join-bottom"><span>QUIET CORNER <b>·</b> A PEACEFUL SPACE FOR RELAXATION AND FOCUS</span><span>DESIGNED FOR STUDENTS</span></div></div></section>
+  </main>
+  <footer class="footer"><a class="wordmark" href="#home"><span class="mark">q<span>·</span></span> quiet corner</a><span>Rest · Read · Study · Refresh</span><span>© <span id="year"></span> Quiet Corner Project</span></footer>
+  <script src="quiet-corners-theme.js"></script>
+  <script src="quiet-corners-feedback.js"></script>
+  <script>
+    const menuButton = document.querySelector('.menu-button');
+    const nav = document.querySelector('.nav');
+    menuButton.addEventListener('click', () => {
+      const open = menuButton.getAttribute('aria-expanded') !== 'true';
+      menuButton.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('nav-open', open);
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      menuButton.setAttribute('aria-expanded', 'false');
+      nav.classList.remove('nav-open');
+    }));
+    document.querySelector('#year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

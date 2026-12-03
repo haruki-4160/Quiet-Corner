@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eae8dd">
+  <meta name="description" content="Explore a 3D concept for a peaceful campus space where students can relax, read, and study.">
+  <title>Step Inside — Quiet Corner</title>
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('quiet-corner-theme');
+        var theme = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="quiet-corners-3d.css">
+</head>
+<body class="page-3d">
+  <header class="topbar">
+    <a class="wordmark" href="quiet-corners.html"><span class="mark">q<span>·</span></span> quiet corners</a>
+    <div class="topbar-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">☾</span>
+        <span class="theme-label">Dark</span>
+      </button>
+      <a class="back-link report-link" href="quiet-corners.html#report-feedback">Report &amp; Feedback</a>
+      <a class="back-link" href="quiet-corners.html">← Back to the pitch</a>
+    </div>
+  </header>
+  <main class="experience">
+    <div class="intro"><span class="eyebrow"><i></i> QUIET CORNER / DESIGN CONCEPT</span><h1>A place to <em>relax & refresh.</em></h1><p>Explore a campus space for students to rest between classes, read, or study. Drag to look around.</p></div>
+    <section class="stage" aria-label="Interactive 3D Quiet Corners room">
+      <div id="scene" class="scene"><div class="loading"><span class="loader"></span><span>Setting a place for you…</span></div></div>
+      <div class="scene-top"><span><i></i> QUIET CORNER / 01</span><span class="scene-instruction">DRAG TO LOOK AROUND <b>↗</b></span></div>
+      <div class="scene-bottom"><div class="scene-caption"><span class="caption-icon">✳</span><span><strong>Rest · Read · Study</strong><small>A fluffy sofa, beanbag, and a calm study corner.</small></span></div><div class="scene-controls"><button type="button" class="control active" data-mood="day" aria-pressed="true">Daylight</button><button type="button" class="control" data-mood="evening" aria-pressed="false">Soft light</button><button type="button" class="control reset-control" title="Reset camera" aria-label="Reset camera">⟲</button></div></div>
+      <div class="scene-error" hidden>3D view couldn’t load. Check your connection and refresh to try again.</div>
+    </section>
+    <div class="detail-row"><div><span>01 / GET COMFORTABLE</span><p>A fluffy sofa and beanbag give students a place to rest between classes.</p></div><div><span>02 / STUDY & RECHARGE</span><p>Use the study table, bookshelf, and charging point to read or work quietly.</p></div><div><span>03 / CHOOSE YOUR CALM</span><p>Textured walls, soft lighting, an open window, and plants create a peaceful break.</p></div></div>
+    <footer><a href="quiet-corners.html">Quiet Corner</a><span>3D concept environment · <a href="quiet-corners.html#report-feedback">Report or suggest improvements</a> · © <span id="year"></span></span></footer>
+  </main>
+  <script src="quiet-corners-theme.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="quiet-corners-3d.js"></script>
+</body>
+</html>
