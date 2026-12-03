@@ -278,7 +278,7 @@
     p.box(shell, 'Ceiling perimeter back beam', [12.15, 0.18, 0.3], [-0.06, 6.41, -4.85], 'woodLight', true, true);
     p.box(shell, 'Ceiling perimeter left beam', [0.3, 0.18, 5.2], [-5.85, 6.41, -2.4], 'woodLight', true, true);
     p.box(shell, 'Left ceiling joist', [0.22, 0.18, 5.15], [-3.6, 6.41, -2.275], 'woodLight', true, true);
-    p.box(shell, 'Lounge ceiling joist', [0.22, 0.18, 5.15], [1.25, 6.41, -2.275], 'woodLight', true, true);
+    p.box(shell, 'Lounge ceiling joist', [0.22, 0.18, 5.15], [3.1, 6.41, -2.275], 'woodLight', true, true);
   }
 
   function buildWindowAndGarden(room, p) {
@@ -410,39 +410,11 @@
     relaxCorner.name = 'RelaxationCorner';
     room.add(relaxCorner);
 
-    const tableX = -3.35;
-    const tableZ = -0.25;
-
-    // Low round coffee / tea table (off the rug so all 4 legs sit evenly on wood floor)
-    p.cylinder(relaxCorner, 'Tea table top', 1.05, 1.05, 0.11, [tableX, 0.78, tableZ], 'woodLight', 28);
-    for (let i = 0; i < 4; i++) {
-      const angle = (i / 4) * Math.PI * 2 + Math.PI / 4;
-      p.cylinder(
-        relaxCorner,
-        'Tea table leg',
-        0.055,
-        0.04,
-        0.73,
-        [tableX + Math.cos(angle) * 0.66, 0.365, tableZ + Math.sin(angle) * 0.66],
-        'wood',
-        12
-      );
-    }
-
-    // Ceramic teapot, warm mugs, small plant & wireless phone charger on table top (y = 0.835)
-    p.sphere(relaxCorner, 'Ceramic teapot body', [0.19, 0.16, 0.19], [tableX - 0.18, 0.98, tableZ - 0.08], 'pot2', 18);
-    p.cylinder(relaxCorner, 'Ceramic teapot lid', 0.09, 0.1, 0.04, [tableX - 0.18, 1.13, tableZ - 0.08], 'trim', 14);
-    p.cylinder(relaxCorner, 'Tea mug 1', 0.085, 0.075, 0.16, [tableX + 0.24, 0.915, tableZ + 0.18], 'trim', 16);
-    p.cylinder(relaxCorner, 'Tea mug 2', 0.085, 0.075, 0.16, [tableX - 0.42, 0.915, tableZ + 0.34], 'sageFabric', 16);
-    p.cylinder(relaxCorner, 'Table succulent pot', 0.13, 0.1, 0.14, [tableX + 0.18, 0.905, tableZ - 0.34], 'pot', 14);
-    p.sphere(relaxCorner, 'Table succulent leaves', [0.15, 0.11, 0.15], [tableX + 0.18, 1.02, tableZ - 0.34], 'leaf2', 14);
-    p.box(relaxCorner, 'Phone charging pad', [0.24, 0.035, 0.16], [tableX + 0.48, 0.852, tableZ - 0.04], 'black');
-
-    // Cozy cushioned lounge armchair beside the tea table (angled warmly toward the room)
+    // Cozy cushioned lounge armchair in the sunny window reading nook
     const loungeChair = new THREE.Group();
     loungeChair.name = 'LoungeArmchair';
-    loungeChair.position.set(-3.55, 0, -1.85);
-    loungeChair.rotation.y = 0.28;
+    loungeChair.position.set(-3.85, 0, -2.05);
+    loungeChair.rotation.y = 0.62;
     relaxCorner.add(loungeChair);
 
     for (const dx of [-0.48, 0.48]) {
@@ -460,26 +432,184 @@
     const accentPillow = p.sphere(loungeChair, 'Lounge lumbar pillow', [0.3, 0.19, 0.14], [0.06, 0.8, -0.05], 'roseFabric', 18);
     accentPillow.rotation.set(-0.22, -0.12, 0.08);
 
-    // Wall-mounted charging point flush on the left return wall (X = -5.875, Z = -0.45)
-    p.box(relaxCorner, 'Charging point plate', [0.06, 0.48, 0.42], [-5.845, 1.15, -0.45], 'trim');
-    for (const dz of [-0.08, 0.08]) {
-      p.sphere(relaxCorner, 'Outlet socket', [0.018, 0.036, 0.036], [-5.812, 1.19, -0.45 + dz], 'black', 10);
+    // Small wooden charging side stand beside the armchair and wall outlet
+    const standX = -4.95;
+    const standZ = -1.2;
+    p.cylinder(relaxCorner, 'Side stand top', 0.38, 0.38, 0.07, [standX, 0.62, standZ], 'woodLight', 20);
+    for (let i = 0; i < 3; i++) {
+      const a = (i / 3) * Math.PI * 2 + 0.3;
+      p.cylinder(relaxCorner, 'Side stand leg', 0.035, 0.025, 0.585, [standX + Math.cos(a) * 0.22, 0.292, standZ + Math.sin(a) * 0.22], 'wood', 10);
     }
-    p.sphere(relaxCorner, 'Charging status dot', [0.012, 0.018, 0.018], [-5.812, 1.03, -0.45], 'green', 10);
+    p.box(relaxCorner, 'Phone charging pad', [0.24, 0.035, 0.16], [standX, 0.672, standZ], 'black');
+
+    // Wall-mounted charging point flush on the left return wall (X = -5.875, Z = -1.25)
+    p.box(relaxCorner, 'Charging point plate', [0.06, 0.48, 0.42], [-5.845, 1.15, -1.25], 'trim');
+    for (const dz of [-0.08, 0.08]) {
+      p.sphere(relaxCorner, 'Outlet socket', [0.018, 0.036, 0.036], [-5.812, 1.19, -1.25 + dz], 'black', 10);
+    }
+    p.sphere(relaxCorner, 'Charging status dot', [0.012, 0.018, 0.018], [-5.812, 1.03, -1.25], 'green', 10);
   }
 
-  function buildLoungeZone(room, p) {
+  function buildProceduralFallbackSofa(parent, p, rugTop) {
+    const sofa = new THREE.Group();
+    sofa.name = 'FallbackSectionalSofa';
+    sofa.position.set(2.29, rugTop, -2.15);
+    parent.add(sofa);
+
+    p.box(sofa, 'Sofa main base', [5.28, 0.48, 1.76], [0, 0.24, -1.32], 'sofaFabric');
+    p.box(sofa, 'Sofa chaise base', [1.76, 0.48, 2.64], [-1.76, 0.24, 0.88], 'sofaFabric');
+    p.box(sofa, 'Sofa back frame', [5.28, 0.72, 0.32], [0, 0.84, -2.04], 'sofaFabric');
+    p.box(sofa, 'Sofa chaise back', [0.32, 0.72, 2.7], [-2.48, 0.84, -0.68], 'sofaFabric');
+    p.box(sofa, 'Sofa right arm', [0.32, 0.56, 1.76], [2.48, 0.76, -1.32], 'sofaFabric');
+  }
+
+  function loadSofaModel(parent, p, mats, rugTop) {
+    const sofaAnchor = new THREE.Group();
+    sofaAnchor.name = 'ProvidedSofa';
+    parent.add(sofaAnchor);
+
+    const targetMinX = -0.35;
+    const targetMinZ = -4.35;
+    const sofaScale = 0.88;
+
+    const upgradeMaterial = (srcMat) => {
+      if (!srcMat) return mats.sofaFabric;
+      const name = srcMat.name || '';
+      if (name === 'm_sofa') {
+        return mats.sofaFabric;
+      }
+      if (name === 'm_sofa_bottom') {
+        return new THREE.MeshStandardMaterial({
+          color: srcMat.color ? srcMat.color.clone() : new THREE.Color('#2b241c'),
+          roughness: 0.82,
+          metalness: 0.05
+        });
+      }
+      return new THREE.MeshStandardMaterial({
+        color: srcMat.color ? srcMat.color.clone() : new THREE.Color('#b77357'),
+        roughness: 0.92,
+        metalness: 0.02
+      });
+    };
+
+    const placeLoadedSofa = (obj) => {
+      obj.traverse((child) => {
+        if (!child.isMesh) return;
+        child.castShadow = true;
+        child.receiveShadow = true;
+        if (Array.isArray(child.material)) {
+          child.material = child.material.map(upgradeMaterial);
+        } else {
+          child.material = upgradeMaterial(child.material);
+        }
+      });
+
+      obj.scale.setScalar(sofaScale);
+      obj.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(obj);
+      obj.position.set(
+        targetMinX - box.min.x,
+        rugTop - box.min.y,
+        targetMinZ - box.min.z
+      );
+      sofaAnchor.add(obj);
+    };
+
+    if (typeof THREE.MTLLoader !== 'function' || typeof THREE.OBJLoader !== 'function') {
+      buildProceduralFallbackSofa(sofaAnchor, p, rugTop);
+      return Promise.resolve();
+    }
+
+    return new Promise((resolve) => {
+      const mtlLoader = new THREE.MTLLoader();
+      mtlLoader.setPath('models/sofa/');
+      mtlLoader.load(
+        'sofa.mtl',
+        (materials) => {
+          materials.preload();
+          const objLoader = new THREE.OBJLoader();
+          objLoader.setMaterials(materials);
+          objLoader.setPath('models/sofa/');
+          objLoader.load(
+            'sofa.obj',
+            (obj) => {
+              placeLoadedSofa(obj);
+              resolve();
+            },
+            undefined,
+            (err) => {
+              console.warn('Could not load sofa.obj, using fallback sofa:', err);
+              buildProceduralFallbackSofa(sofaAnchor, p, rugTop);
+              resolve();
+            }
+          );
+        },
+        undefined,
+        (err) => {
+          console.warn('Could not load sofa.mtl, loading OBJ with fallback materials:', err);
+          const objLoader = new THREE.OBJLoader();
+          objLoader.setPath('models/sofa/');
+          objLoader.load(
+            'sofa.obj',
+            (obj) => {
+              placeLoadedSofa(obj);
+              resolve();
+            },
+            undefined,
+            () => {
+              buildProceduralFallbackSofa(sofaAnchor, p, rugTop);
+              resolve();
+            }
+          );
+        }
+      );
+    });
+  }
+
+  function buildLoungeZone(room, p, mats) {
     const lounge = new THREE.Group();
     lounge.name = 'LoungeZone';
     room.add(lounge);
 
-    // Striped area rug (X [-1.90, 4.10], Z [-1.80, 2.30])
-    p.box(lounge, 'Striped rug', [6.0, 0.035, 4.1], [1.1, 0.0175, 0.25], 'rug', false, true);
-    for (let x = -1.65; x <= 3.85; x += 0.55) {
-      p.box(lounge, 'Rug stripe', [0.026, 0.008, 4.0], [x, 0.038, 0.25], 'rugLine', false, true);
+    // Large striped area rug anchoring the entire L-sofa + tea table hub (X [-1.15, 5.25], Z [-4.50, 1.60])
+    const rugTop = 0.024;
+    p.box(lounge, 'Striped rug', [6.4, rugTop, 6.1], [2.05, rugTop / 2, -1.45], 'rug', false, true);
+    for (let x = -0.9; x <= 5.0; x += 0.54) {
+      p.box(lounge, 'Rug stripe', [0.026, 0.005, 6.0], [x, rugTop + 0.0025, -1.45], 'rugLine', false, true);
     }
 
-    // Plush beanbag grouped so rotation rotates all cushions together
+    // Low round tea table nestled inside the L-sofa pocket directly beneath the pendant lamp
+    const tableX = 3.15;
+    const tableZ = -0.85;
+    const tableGroup = new THREE.Group();
+    tableGroup.name = 'TeaTableGroup';
+    tableGroup.position.set(tableX, rugTop, tableZ);
+    lounge.add(tableGroup);
+
+    p.cylinder(tableGroup, 'Tea table top', 0.92, 0.92, 0.11, [0, 0.72, 0], 'woodLight', 28);
+    for (let i = 0; i < 4; i++) {
+      const angle = (i / 4) * Math.PI * 2 + Math.PI / 4;
+      p.cylinder(
+        tableGroup,
+        'Tea table leg',
+        0.052,
+        0.038,
+        0.67,
+        [Math.cos(angle) * 0.58, 0.335, Math.sin(angle) * 0.58],
+        'wood',
+        12
+      );
+    }
+
+    // Ceramic teapot, warm mugs & small succulent on tea table top (y = 0.775)
+    p.sphere(tableGroup, 'Ceramic teapot body', [0.18, 0.15, 0.18], [-0.16, 0.915, -0.08], 'pot2', 18);
+    p.cylinder(tableGroup, 'Ceramic teapot lid', 0.085, 0.095, 0.04, [-0.16, 1.06, -0.08], 'trim', 14);
+    p.cylinder(tableGroup, 'Tea mug 1', 0.08, 0.07, 0.15, [0.24, 0.85, 0.18], 'trim', 16);
+    p.cylinder(tableGroup, 'Tea mug 2', 0.08, 0.07, 0.15, [-0.36, 0.85, 0.28], 'sageFabric', 16);
+    p.cylinder(tableGroup, 'Table succulent pot', 0.12, 0.095, 0.13, [0.2, 0.84, -0.28], 'pot', 14);
+    p.sphere(tableGroup, 'Table succulent leaves', [0.14, 0.1, 0.14], [0.2, 0.95, -0.28], 'leaf2', 14);
+
+    // Plush beanbag across the room facing the L-sofa and tea table, leaving the front entrance clear
     function addBeanbag(x, z, material, rotateY = 0) {
       const bag = new THREE.Group();
       bag.name = 'Beanbag';
@@ -495,37 +625,9 @@
       pillow.rotation.x = 0.28;
     }
 
-    addBeanbag(-0.85, 0.88, 'chair', 0.34);
+    addBeanbag(-2.25, 1.15, 'chair', 0.72);
 
-    // Plush sofa with cleanly layered back frame, back cushions, seams, and throw pillows
-    const sofaX = 1.85;
-    const sofaZ = -0.75;
-    const sofa = new THREE.Group();
-    sofa.name = 'PlushSofa';
-    sofa.position.set(sofaX, 0, sofaZ);
-    lounge.add(sofa);
-
-    for (const fx of [-1.35, 1.35]) {
-      for (const fz of [-0.42, 0.42]) {
-        p.cylinder(sofa, 'Sofa wood foot', 0.075, 0.1, 0.26, [fx, 0.13, fz], 'wood', 12);
-      }
-    }
-
-    p.box(sofa, 'Sofa upholstered base', [3.65, 0.46, 1.38], [0, 0.47, 0], 'sofaFabric');
-    p.box(sofa, 'Sofa back frame', [3.6, 0.96, 0.32], [0, 1.15, -0.56], 'sofaFabric');
-    p.sphere(sofa, 'Sofa arm left', [0.38, 0.54, 0.7], [-1.66, 0.92, 0], 'sofaFabric', 26);
-    p.sphere(sofa, 'Sofa arm right', [0.38, 0.54, 0.7], [1.66, 0.92, 0], 'sofaFabric', 26);
-
-    for (const cx of [-0.95, 0, 0.95]) {
-      p.sphere(sofa, 'Sofa seat cushion', [0.6, 0.21, 0.54], [cx, 0.75, 0.08], 'sofaFabric', 26);
-      p.sphere(sofa, 'Sofa back cushion', [0.57, 0.43, 0.2], [cx, 1.24, -0.29], 'sofaFabric', 26);
-      p.box(sofa, 'Sofa cushion seam', [0.012, 0.34, 0.012], [cx, 1.24, -0.095], 'woodLight', false);
-    }
-
-    const leftPillow = p.sphere(sofa, 'Sage throw pillow', [0.3, 0.33, 0.17], [-0.96, 1.18, 0.02], 'sageFabric', 24);
-    leftPillow.rotation.set(-0.2, 0.22, -0.16);
-    const rightPillow = p.sphere(sofa, 'Terracotta throw pillow', [0.28, 0.32, 0.16], [0.96, 1.18, 0.02], 'roseFabric', 24);
-    rightPillow.rotation.set(-0.2, -0.22, 0.16);
+    return loadSofaModel(lounge, p, mats, rugTop);
   }
 
   function buildPlants(room, p) {
@@ -561,10 +663,10 @@
       }
     }
 
-    addPlant(-5.2, -2.75, 1.25);
-    addPlant(5.05, -2.55, 1.5);
-    addPlant(4.65, 0.65, 0.9);
-    addPlant(-0.6, -4.15, 0.85);
+    addPlant(-5.25, -3.15, 1.2);
+    addPlant(5.45, -3.55, 1.35);
+    addPlant(5.05, 1.25, 0.92);
+    addPlant(-0.95, -4.15, 0.85);
   }
 
   function buildAtmosphereFixtures(room, p, mats) {
@@ -581,15 +683,15 @@
     p.sphere(fixtures, 'Speaker cone', [0.11, 0.11, 0.025], [4.55, 2.245, -4.435], 'black', 16);
     p.sphere(fixtures, 'Speaker indicator', [0.024, 0.024, 0.02], [4.74, 2.31, -4.42], 'bulb', 10);
 
-    // Pendant lamp mounted cleanly to the lounge ceiling joist at (1.25, 6.32, -1.4)
-    p.cylinder(fixtures, 'Pendant cable', 0.018, 0.018, 1.14, [1.25, 5.75, -1.4], 'black', 10);
+    // Pendant lamp mounted cleanly to the lounge ceiling joist above the tea table & L-sofa at (3.1, 6.32, -0.95)
+    p.cylinder(fixtures, 'Pendant cable', 0.018, 0.018, 1.14, [3.1, 5.75, -0.95], 'black', 10);
     const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.46, 0.34, 40, 1, true), mats.shade);
     shade.name = 'Pendant shade';
-    shade.position.set(1.25, 5.18, -1.4);
+    shade.position.set(3.1, 5.18, -0.95);
     shade.castShadow = true;
     fixtures.add(shade);
-    p.cylinder(fixtures, 'Pendant rim', 0.46, 0.46, 0.06, [1.25, 5.0, -1.4], 'woodLight', 32);
-    p.sphere(fixtures, 'Pendant bulb', [0.19, 0.19, 0.19], [1.25, 4.87, -1.4], 'bulb', 18, false, false);
+    p.cylinder(fixtures, 'Pendant rim', 0.46, 0.46, 0.06, [3.1, 5.0, -0.95], 'woodLight', 32);
+    p.sphere(fixtures, 'Pendant bulb', [0.19, 0.19, 0.19], [3.1, 4.87, -0.95], 'bulb', 18, false, false);
 
     // Warm string lights mounted above the sign (y = 6.08 -> 5.48)
     const cablePoints = [];
@@ -655,7 +757,7 @@
     scene.add(windowGlow);
 
     const pendantLight = new THREE.PointLight('#ffe2a9', CONFIG.moods.day.pendantIntensity, 13, 2);
-    pendantLight.position.set(1.25, 4.72, -1.4);
+    pendantLight.position.set(3.1, 4.72, -0.95);
     pendantLight.castShadow = true;
     pendantLight.shadow.mapSize.set(512, 512);
     pendantLight.shadow.bias = -0.001;
@@ -749,7 +851,7 @@
     buildWallSign(room, primitives);
     buildLoungeShelf(room, primitives);
     buildRelaxationCorner(room, primitives);
-    buildLoungeZone(room, primitives);
+    const sofaReady = buildLoungeZone(room, primitives, mats);
     buildPlants(room, primitives);
     buildAtmosphereFixtures(room, primitives, mats);
 
@@ -831,8 +933,10 @@
     }
 
     animate();
-    requestAnimationFrame(() => {
-      if (loading) loading.classList.add('done');
+    Promise.resolve(sofaReady).finally(() => {
+      requestAnimationFrame(() => {
+        if (loading) loading.classList.add('done');
+      });
     });
   } catch (error) {
     console.error('Quiet Corner 3D scene failed to start:', error);
