@@ -277,7 +277,7 @@
     // Cutaway ceiling perimeter beams + open joists grounding ceiling fan & pendant lamp
     p.box(shell, 'Ceiling perimeter back beam', [12.15, 0.18, 0.3], [-0.06, 6.41, -4.85], 'woodLight', true, true);
     p.box(shell, 'Ceiling perimeter left beam', [0.3, 0.18, 5.2], [-5.85, 6.41, -2.4], 'woodLight', true, true);
-    p.box(shell, 'Study ceiling joist', [0.22, 0.18, 5.15], [-3.6, 6.41, -2.275], 'woodLight', true, true);
+    p.box(shell, 'Left ceiling joist', [0.22, 0.18, 5.15], [-3.6, 6.41, -2.275], 'woodLight', true, true);
     p.box(shell, 'Lounge ceiling joist', [0.22, 0.18, 5.15], [1.25, 6.41, -2.275], 'woodLight', true, true);
   }
 
@@ -339,7 +339,7 @@
     p.box(signGroup, 'Sign board', [2.7, 1.15, 0.12], [2.05, 4.55, -4.81], 'woodLight');
     const signPlane = new THREE.Mesh(
       new THREE.PlaneGeometry(2.48, 0.93),
-      new THREE.MeshBasicMaterial({ map: createSignTexture(['Quiet Corner', 'RELAX · REFRESH · FOCUS']) })
+      new THREE.MeshBasicMaterial({ map: createSignTexture(['Quiet Corner', 'RELAX · UNWIND · DE-STRESS']) })
     );
     signPlane.name = 'Sign face';
     signPlane.position.set(2.05, 4.55, -4.745);
@@ -352,103 +352,120 @@
     }
   }
 
-  function buildBookcase(room, p) {
+  function buildLoungeShelf(room, p) {
     // Positioned cleanly in left corner X [-5.78, -4.12], completely clear of window frame (X >= -3.95)
-    const bookcase = new THREE.Group();
-    bookcase.name = 'StudyBookcase';
-    bookcase.position.set(-4.95, 0, -4.6);
-    room.add(bookcase);
+    const shelfUnit = new THREE.Group();
+    shelfUnit.name = 'LoungeShelf';
+    shelfUnit.position.set(-4.95, 0, -4.6);
+    room.add(shelfUnit);
 
     const width = 1.66;
     const height = 3.45;
     const depth = 0.52;
 
     // Grounded plinth and frame resting on Y = 0
-    p.box(bookcase, 'Bookcase plinth', [width - 0.04, 0.14, depth - 0.04], [0, 0.07, 0], 'wood');
-    p.box(bookcase, 'Bookcase backing', [width - 0.04, height - 0.14, 0.06], [0, height / 2 + 0.05, -depth / 2 + 0.03], 'wood');
-    p.box(bookcase, 'Bookcase left side', [0.09, height, depth], [-width / 2 + 0.045, height / 2, 0], 'wood');
-    p.box(bookcase, 'Bookcase right side', [0.09, height, depth], [width / 2 - 0.045, height / 2, 0], 'wood');
+    p.box(shelfUnit, 'Shelf plinth', [width - 0.04, 0.14, depth - 0.04], [0, 0.07, 0], 'wood');
+    p.box(shelfUnit, 'Shelf backing', [width - 0.04, height - 0.14, 0.06], [0, height / 2 + 0.05, -depth / 2 + 0.03], 'wood');
+    p.box(shelfUnit, 'Shelf left side', [0.09, height, depth], [-width / 2 + 0.045, height / 2, 0], 'wood');
+    p.box(shelfUnit, 'Shelf right side', [0.09, height, depth], [width / 2 - 0.045, height / 2, 0], 'wood');
 
     const shelfHeights = [0.18, 1.0, 1.82, 2.64, 3.4];
     for (const y of shelfHeights) {
-      p.box(bookcase, 'Bookcase shelf', [width, 0.09, depth], [0, y, 0], 'woodLight');
+      p.box(shelfUnit, 'Lounge shelf board', [width, 0.09, depth], [0, y, 0], 'woodLight');
     }
 
-    const bookColors = ['chair', 'green', 'sage', 'woodLight', 'linen', 'pot'];
-    for (let row = 0; row < 3; row++) {
-      const shelfTop = shelfHeights[row] + 0.045;
-      let localX = -0.62;
-      for (let i = 0; i < 6; i++) {
-        const bookH = 0.4 + ((i * 5 + row * 3) % 4) * 0.09;
-        const tilt = i === 5 ? -0.14 : (i % 2 ? 0.03 : -0.025);
-        const book = p.box(
-          bookcase,
-          'Book',
-          [0.13, bookH, 0.3],
-          [localX, shelfTop + bookH / 2, 0.02],
-          bookColors[(i + row) % bookColors.length]
-        );
-        book.rotation.z = tilt;
-        localX += 0.23;
-      }
-    }
+    // Row 0: Rolled cozy throw blankets & spare pillow
+    const row0Y = shelfHeights[0] + 0.045;
+    const blanketColors = ['sageFabric', 'roseFabric', 'linen'];
+    blanketColors.forEach((mat, idx) => {
+      const roll = p.cylinder(shelfUnit, 'Rolled throw blanket', 0.12, 0.12, 0.34, [-0.46 + idx * 0.28, row0Y + 0.12, 0.02], mat, 14);
+      roll.rotation.x = Math.PI / 2;
+    });
+    p.sphere(shelfUnit, 'Folded shelf cushion', [0.22, 0.14, 0.18], [0.46, row0Y + 0.13, 0.02], 'sofaFabric', 14);
+
+    // Row 1: Warm tea canisters, diffuser & calming lantern
+    const row1Y = shelfHeights[1] + 0.045;
+    p.cylinder(shelfUnit, 'Tea canister 1', 0.11, 0.11, 0.28, [-0.48, row1Y + 0.14, 0.03], 'sage', 14);
+    p.cylinder(shelfUnit, 'Tea canister 2', 0.095, 0.095, 0.22, [-0.22, row1Y + 0.11, 0.03], 'pot', 14);
+    p.cylinder(shelfUnit, 'Aroma diffuser base', 0.13, 0.16, 0.14, [0.14, row1Y + 0.07, 0.03], 'trim', 14);
+    p.cylinder(shelfUnit, 'Aroma diffuser neck', 0.04, 0.11, 0.14, [0.14, row1Y + 0.2, 0.03], 'linen', 14);
+    p.sphere(shelfUnit, 'Warm shelf lantern', [0.14, 0.16, 0.14], [0.48, row1Y + 0.16, 0.03], 'bulb', 14, false, false);
+
+    // Row 2: Potted plants & calming greenery
+    const row2Y = shelfHeights[2] + 0.045;
+    p.cylinder(shelfUnit, 'Shelf planter left', 0.15, 0.11, 0.22, [-0.42, row2Y + 0.11, 0.02], 'pot', 14);
+    p.sphere(shelfUnit, 'Shelf foliage left', [0.2, 0.18, 0.18], [-0.42, row2Y + 0.3, 0.02], 'leaf', 14);
+    p.box(shelfUnit, 'Wooden trinket bowl', [0.34, 0.08, 0.24], [0.05, row2Y + 0.04, 0.02], 'woodLight');
+    p.cylinder(shelfUnit, 'Shelf planter right', 0.13, 0.1, 0.19, [0.46, row2Y + 0.095, 0.02], 'pot2', 14);
+    p.sphere(shelfUnit, 'Shelf foliage right', [0.17, 0.16, 0.16], [0.46, row2Y + 0.25, 0.02], 'leaf2', 12);
 
     // Small shelf planter on top shelf (row 3)
     const miniPotY = shelfHeights[3] + 0.045;
-    p.cylinder(bookcase, 'Shelf mini planter', 0.16, 0.12, 0.22, [0.35, miniPotY + 0.11, 0.02], 'pot2', 14);
-    p.sphere(bookcase, 'Shelf succulent', [0.18, 0.14, 0.16], [0.35, miniPotY + 0.27, 0.02], 'leaf2', 12);
+    p.cylinder(shelfUnit, 'Shelf mini planter', 0.16, 0.12, 0.22, [0.35, miniPotY + 0.11, 0.02], 'pot2', 14);
+    p.sphere(shelfUnit, 'Shelf succulent', [0.18, 0.14, 0.16], [0.35, miniPotY + 0.27, 0.02], 'leaf2', 12);
   }
 
-  function buildStudyZone(room, p) {
-    const study = new THREE.Group();
-    study.name = 'StudyZone';
-    room.add(study);
+  function buildRelaxationCorner(room, p) {
+    const relaxCorner = new THREE.Group();
+    relaxCorner.name = 'RelaxationCorner';
+    room.add(relaxCorner);
 
-    const tableX = -3.45;
-    const tableZ = -0.35;
+    const tableX = -3.35;
+    const tableZ = -0.25;
 
-    // Study table (X [-4.725, -2.175], off the rug so all 4 legs sit evenly on wood floor)
-    p.box(study, 'Study table top', [2.55, 0.14, 1.35], [tableX, 1.14, tableZ], 'woodLight');
-    for (const dx of [-1.05, 1.05]) {
-      for (const dz of [-0.48, 0.48]) {
-        p.box(study, 'Study table leg', [0.095, 1.07, 0.095], [tableX + dx, 0.535, tableZ + dz], 'wood');
+    // Low round coffee / tea table (off the rug so all 4 legs sit evenly on wood floor)
+    p.cylinder(relaxCorner, 'Tea table top', 1.05, 1.05, 0.11, [tableX, 0.78, tableZ], 'woodLight', 28);
+    for (let i = 0; i < 4; i++) {
+      const angle = (i / 4) * Math.PI * 2 + Math.PI / 4;
+      p.cylinder(
+        relaxCorner,
+        'Tea table leg',
+        0.055,
+        0.04,
+        0.73,
+        [tableX + Math.cos(angle) * 0.66, 0.365, tableZ + Math.sin(angle) * 0.66],
+        'wood',
+        12
+      );
+    }
+
+    // Ceramic teapot, warm mugs, small plant & wireless phone charger on table top (y = 0.835)
+    p.sphere(relaxCorner, 'Ceramic teapot body', [0.19, 0.16, 0.19], [tableX - 0.18, 0.98, tableZ - 0.08], 'pot2', 18);
+    p.cylinder(relaxCorner, 'Ceramic teapot lid', 0.09, 0.1, 0.04, [tableX - 0.18, 1.13, tableZ - 0.08], 'trim', 14);
+    p.cylinder(relaxCorner, 'Tea mug 1', 0.085, 0.075, 0.16, [tableX + 0.24, 0.915, tableZ + 0.18], 'trim', 16);
+    p.cylinder(relaxCorner, 'Tea mug 2', 0.085, 0.075, 0.16, [tableX - 0.42, 0.915, tableZ + 0.34], 'sageFabric', 16);
+    p.cylinder(relaxCorner, 'Table succulent pot', 0.13, 0.1, 0.14, [tableX + 0.18, 0.905, tableZ - 0.34], 'pot', 14);
+    p.sphere(relaxCorner, 'Table succulent leaves', [0.15, 0.11, 0.15], [tableX + 0.18, 1.02, tableZ - 0.34], 'leaf2', 14);
+    p.box(relaxCorner, 'Phone charging pad', [0.24, 0.035, 0.16], [tableX + 0.48, 0.852, tableZ - 0.04], 'black');
+
+    // Cozy cushioned lounge armchair beside the tea table (angled warmly toward the room)
+    const loungeChair = new THREE.Group();
+    loungeChair.name = 'LoungeArmchair';
+    loungeChair.position.set(-3.55, 0, -1.85);
+    loungeChair.rotation.y = 0.28;
+    relaxCorner.add(loungeChair);
+
+    for (const dx of [-0.48, 0.48]) {
+      for (const dz of [-0.44, 0.44]) {
+        p.cylinder(loungeChair, 'Lounge chair leg', 0.055, 0.04, 0.36, [dx, 0.18, dz], 'wood', 12);
       }
     }
-
-    // Open book & bookmark resting flush on table top (y = 1.21)
-    p.box(study, 'Open book', [0.75, 0.036, 0.48], [tableX - 0.12, 1.228, tableZ + 0.02], 'linen');
-    for (let i = 0; i < 6; i++) {
-      p.box(study, 'Book page line', [0.58, 0.008, 0.012], [tableX - 0.12, 1.249, tableZ - 0.15 + i * 0.06], 'woodLight', false);
-    }
-
-    // Desktop phone charging station & warm mug
-    p.box(study, 'Phone charging station', [0.28, 0.045, 0.18], [tableX + 0.92, 1.232, tableZ + 0.05], 'black');
-    p.cylinder(study, 'Study mug', 0.09, 0.08, 0.18, [tableX - 0.85, 1.3, tableZ + 0.22], 'trim', 16);
-
-    // Cushioned study chair tucked cleanly on the -Z side facing the desk
-    const chair = new THREE.Group();
-    chair.name = 'StudyChair';
-    chair.position.set(tableX - 0.1, 0, tableZ - 1.08);
-    study.add(chair);
-
-    for (const dx of [-0.36, 0.36]) {
-      for (const dz of [-0.34, 0.34]) {
-        p.cylinder(chair, 'Study chair leg', 0.04, 0.03, 0.66, [dx, 0.33, dz], 'wood', 10);
-      }
-    }
-    p.box(chair, 'Study chair base', [0.84, 0.08, 0.8], [0, 0.69, 0], 'woodLight');
-    p.sphere(chair, 'Study chair cushion', [0.43, 0.1, 0.41], [0, 0.78, 0.02], 'sageFabric', 20);
-    for (const dx of [-0.36, 0.36]) {
-      p.box(chair, 'Study chair back post', [0.065, 0.82, 0.065], [dx, 1.1, -0.36], 'wood');
-    }
-    p.box(chair, 'Study chair backrest', [0.82, 0.42, 0.1], [0, 1.32, -0.34], 'sageFabric');
+    p.box(loungeChair, 'Lounge chair base', [1.18, 0.18, 1.06], [0, 0.44, 0], 'woodLight');
+    p.sphere(loungeChair, 'Lounge seat cushion', [0.58, 0.16, 0.52], [0, 0.61, 0.04], 'sageFabric', 22);
+    p.box(loungeChair, 'Lounge chair back frame', [1.18, 0.88, 0.16], [0, 0.92, -0.46], 'woodLight');
+    const backCushion = p.sphere(loungeChair, 'Lounge back cushion', [0.54, 0.42, 0.18], [0, 1.0, -0.26], 'sageFabric', 22);
+    backCushion.rotation.x = -0.14;
+    p.box(loungeChair, 'Lounge arm left', [0.14, 0.48, 1.02], [-0.56, 0.72, 0], 'wood');
+    p.box(loungeChair, 'Lounge arm right', [0.14, 0.48, 1.02], [0.56, 0.72, 0], 'wood');
+    const accentPillow = p.sphere(loungeChair, 'Lounge lumbar pillow', [0.3, 0.19, 0.14], [0.06, 0.8, -0.05], 'roseFabric', 18);
+    accentPillow.rotation.set(-0.22, -0.12, 0.08);
 
     // Wall-mounted charging point flush on the left return wall (X = -5.875, Z = -0.45)
-    p.box(study, 'Charging point plate', [0.06, 0.48, 0.42], [-5.845, 1.15, -0.45], 'trim');
+    p.box(relaxCorner, 'Charging point plate', [0.06, 0.48, 0.42], [-5.845, 1.15, -0.45], 'trim');
     for (const dz of [-0.08, 0.08]) {
-      p.sphere(study, 'Outlet socket', [0.018, 0.036, 0.036], [-5.812, 1.19, -0.45 + dz], 'black', 10);
+      p.sphere(relaxCorner, 'Outlet socket', [0.018, 0.036, 0.036], [-5.812, 1.19, -0.45 + dz], 'black', 10);
     }
-    p.sphere(study, 'Charging status dot', [0.012, 0.018, 0.018], [-5.812, 1.03, -0.45], 'green', 10);
+    p.sphere(relaxCorner, 'Charging status dot', [0.012, 0.018, 0.018], [-5.812, 1.03, -0.45], 'green', 10);
   }
 
   function buildLoungeZone(room, p) {
@@ -597,7 +614,7 @@
       p.sphere(fixtures, 'String light bulb', [0.1, 0.1, 0.1], [x, y - 0.15, -4.62], 'bulb', 12, false, false);
     }
 
-    // Ceiling fan mounted cleanly to the study ceiling joist at (-3.6, 6.32, -0.95)
+    // Ceiling fan mounted cleanly to the left ceiling joist at (-3.6, 6.32, -0.95)
     const fanGroup = new THREE.Group();
     fanGroup.name = 'CeilingFan';
     fanGroup.position.set(-3.6, 0, -0.95);
@@ -730,8 +747,8 @@
     buildRoomShell(room, primitives);
     buildWindowAndGarden(room, primitives);
     buildWallSign(room, primitives);
-    buildBookcase(room, primitives);
-    buildStudyZone(room, primitives);
+    buildLoungeShelf(room, primitives);
+    buildRelaxationCorner(room, primitives);
     buildLoungeZone(room, primitives);
     buildPlants(room, primitives);
     buildAtmosphereFixtures(room, primitives, mats);

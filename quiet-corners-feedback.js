@@ -1,5 +1,5 @@
 (function () {
-  var STORAGE_KEY = 'quiet-corner-reports-v1';
+  var STORAGE_KEY = 'quiet-corner-reports-v2';
   var VOTES_KEY = 'quiet-corner-report-votes-v1';
 
   var SEED_ITEMS = [
@@ -10,8 +10,8 @@
       zone: 'Sofa & Beanbag Zone',
       priority: 'High impact',
       rating: 4,
-      title: 'Add thicker lumbar cushions to the wooden reading chairs',
-      details: 'The beanbags and sofa are super relaxing, while the upright reading chairs feel a bit firm during long study breaks.',
+      title: 'Add thicker lumbar cushions to the wooden lounge chairs',
+      details: 'The beanbags and sofa are super relaxing, while the upright lounge chairs feel a bit firm when resting between classes.',
       author: 'Class Pilot Group',
       status: 'Resolved',
       votes: 14,
@@ -26,7 +26,7 @@
       priority: 'Medium',
       rating: 3,
       title: 'Background music volume is slightly too loud around noon',
-      details: 'During lunch break, the speaker volume makes it harder for students trying to read quietly. Lowering the default level or adding quiet-only hours would help.',
+      details: 'During lunch break, the speaker volume makes it harder for students trying to unwind quietly. Lowering the default level or keeping calm instrumental playlists would help.',
       author: 'Anonymous',
       status: 'In Review',
       votes: 9,
@@ -37,11 +37,11 @@
       id: 'seed-3',
       type: 'improvement',
       category: 'Plants & Cleanliness',
-      zone: 'Window & Bookshelf',
+      zone: 'Window & Plant Corner',
       priority: 'Atmosphere',
       rating: 5,
-      title: 'Place small trailing plants near the window sill and bookshelf',
-      details: 'More indoor greenery makes the room feel fresher and visually calmer between classes.',
+      title: 'Place small trailing plants near the window sill and corner shelf',
+      details: 'More indoor greenery makes the college relaxation room feel fresher and visually calmer between classes.',
       author: '2nd Year CS Students',
       status: 'Resolved',
       votes: 11,
@@ -51,12 +51,12 @@
     {
       id: 'seed-4',
       type: 'complaint',
-      category: 'Study & Charging',
-      zone: 'Study Table & Charging',
+      category: 'Charging & Amenities',
+      zone: 'Coffee Table & Charging',
       priority: 'Urgent',
       rating: 3,
-      title: 'Right-side desk power socket feels loose',
-      details: 'Laptop chargers slip out of the second outlet near the study table. Needs a tight socket or a surge-protected power strip.',
+      title: 'Right-side wall power socket feels loose',
+      details: 'Phone chargers slip out of the second outlet near the lounge table. Needs a tight socket or a surge-protected power strip.',
       author: 'Riya M.',
       status: 'Open',
       votes: 6,
@@ -73,7 +73,7 @@
     ],
     improvement: [
       { value: 'Comfort', label: 'Comfort — seating & rest' },
-      { value: 'Focus', label: 'Focus — study & charging' },
+      { value: 'Amenities', label: 'Amenities — tea table & charging' },
       { value: 'Atmosphere', label: 'Atmosphere — light, air & calm' }
     ]
   };
@@ -196,7 +196,7 @@
       });
 
       if (priorityLabel) {
-        priorityLabel.textContent = isComplaint ? 'Urgency' : 'Focus area';
+        priorityLabel.textContent = isComplaint ? 'Urgency' : 'Relaxation area';
       }
       if (prioritySelect) {
         prioritySelect.innerHTML = '';
@@ -210,13 +210,13 @@
 
       if (titleInput) {
         titleInput.placeholder = isComplaint
-          ? 'e.g., Study table lamp flickers or corner feels noisy'
-          : 'e.g., Add reading lamps or softer acoustic panels';
+          ? 'e.g., Lounge lamp flickers or room feels noisy'
+          : 'e.g., Add softer floor cushions or warm tea station';
       }
       if (detailsInput) {
         detailsInput.placeholder = isComplaint
           ? 'Describe what happened, where in Quiet Corner, and how it affects students...'
-          : 'Share your suggestion and how it would improve relaxation or study...';
+          : 'Share your suggestion and how it would make the room more relaxing and stress-free...';
       }
       if (submitBtn) {
         submitBtn.textContent = isComplaint ? 'Submit Complaint' : 'Submit Improvement';
