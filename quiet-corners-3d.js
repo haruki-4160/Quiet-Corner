@@ -430,34 +430,18 @@
     p.box(shell, 'Right wall mid pier 2', [0.25, 3.6, 0.4], [6.0, 3.15, 1.25], 'wall', false, true);
     p.box(shell, 'Right wall front pier', [0.25, 3.6, 0.475], [6.0, 3.15, 3.8875], 'wall', false, true);
 
-    // Front wall (z = +4.0, x in [-6.125, +6.125]) with wide open entrance (X [-1.3, +1.3]) & 2 wide flanking windows
-    p.box(shell, 'Front wall over entrance', [2.6, 1.75, 0.25], [0, 5.625, 4.0], 'wall', false, true);
-    p.box(shell, 'Front wall left under window', [4.825, 1.35, 0.25], [-3.7125, 0.675, 4.0], 'wall', false, true);
-    p.box(shell, 'Front wall left over window', [4.825, 1.65, 0.25], [-3.7125, 5.675, 4.0], 'wall', false, true);
-    p.box(shell, 'Front wall left corner pier', [0.775, 3.5, 0.25], [-5.7375, 3.1, 4.0], 'wall', false, true);
-    p.box(shell, 'Front wall entrance left pier', [0.45, 3.5, 0.25], [-1.525, 3.1, 4.0], 'wall', false, true);
-
-    p.box(shell, 'Front wall right under window', [4.825, 1.35, 0.25], [3.7125, 0.675, 4.0], 'wall', false, true);
-    p.box(shell, 'Front wall right over window', [4.825, 1.65, 0.25], [3.7125, 5.675, 4.0], 'wall', false, true);
-    p.box(shell, 'Front wall entrance right pier', [0.45, 3.5, 0.25], [1.525, 3.1, 4.0], 'wall', false, true);
-    p.box(shell, 'Front wall right corner pier', [0.775, 3.5, 0.25], [5.7375, 3.1, 4.0], 'wall', false, true);
-
-    // Open entrance portal trim & welcoming threshold mat
-    p.box(shell, 'Entrance portal left jamb', [0.1, 4.75, 0.3], [-1.28, 2.375, 4.0], 'woodLight', false, true);
-    p.box(shell, 'Entrance portal right jamb', [0.1, 4.75, 0.3], [1.28, 2.375, 4.0], 'woodLight', false, true);
-    p.box(shell, 'Entrance portal header', [2.66, 0.12, 0.32], [0, 4.71, 4.0], 'woodLight', false, true);
+    // Front wall left completely open for unobstructed views & walk-in access, with crisp wall end caps
+    p.box(shell, 'Left wall front end cap', [0.27, 6.5, 0.06], [-6.0, 3.25, 4.155], 'trim', false, true);
+    p.box(shell, 'Right wall front end cap', [0.27, 6.5, 0.06], [6.0, 3.25, 4.155], 'trim', false, true);
     p.box(shell, 'Entrance welcome mat', [2.05, 0.018, 1.05], [0, 0.009, 3.25], 'sageFabric', false, true);
 
-    // Flush skirting boards along all 4 interior walls
+    // Flush skirting boards along the back, left, and right walls
     p.box(shell, 'Back skirting', [11.75, 0.22, 0.08], [0, 0.11, -4.835], 'woodLight', false, true);
     p.box(shell, 'Left skirting', [0.08, 0.22, 8.75], [-5.835, 0.11, -0.5], 'woodLight', false, true);
     p.box(shell, 'Right skirting', [0.08, 0.22, 8.75], [5.835, 0.11, -0.5], 'woodLight', false, true);
-    p.box(shell, 'Front left skirting', [4.575, 0.22, 0.08], [-3.5875, 0.11, 3.835], 'woodLight', false, true);
-    p.box(shell, 'Front right skirting', [4.575, 0.22, 0.08], [3.5875, 0.11, 3.835], 'woodLight', false, true);
 
-    // Complete 4-wall ceiling perimeter beams + full-span open joists grounding pendant lamp & airflow
+    // Three-sided ceiling perimeter beams + full-span open joists (front edge open)
     p.box(shell, 'Ceiling perimeter back beam', [12.0, 0.18, 0.3], [0, 6.41, -4.85], 'woodLight', true, true);
-    p.box(shell, 'Ceiling perimeter front beam', [12.0, 0.18, 0.3], [0, 6.41, 3.85], 'woodLight', true, true);
     p.box(shell, 'Ceiling perimeter left beam', [0.3, 0.18, 9.0], [-5.85, 6.41, -0.5], 'woodLight', true, true);
     p.box(shell, 'Ceiling perimeter right beam', [0.3, 0.18, 9.0], [5.85, 6.41, -0.5], 'woodLight', true, true);
     p.box(shell, 'Left ceiling joist', [0.22, 0.18, 8.7], [-3.6, 6.41, -0.5], 'woodLight', true, true);
@@ -564,10 +548,6 @@
     for (let i = 0; i < 10; i++) {
       p.sphere(winGroup, 'Right exterior shrub', [0.22, 0.28 + (i % 3) * 0.1, 0.36], [6.4, 1.46, -3.65 + i * 0.76], i % 2 ? 'leaf2' : 'leaf', 12, false, false);
     }
-
-    // Front wall: 2 wide multi-pane windows flanking the open entrance (X [-5.35, -1.75] and [1.75, 5.35])
-    addWallWindow('z', 4.0, -3.55, 1.35, 3.6, 3.5, 3, 'glassClear', 1);
-    addWallWindow('z', 4.0, 3.55, 1.35, 3.6, 3.5, 3, 'glassClear', 1);
   }
 
   function buildWallSign(room, p) {
@@ -1352,7 +1332,15 @@
 
     const dayButton = document.querySelector('[data-mood="day"]');
     const softButton = document.querySelector('[data-mood="evening"]');
+    const freeCamButton = document.querySelector('[data-cam-mode="free"]');
     const resetButton = document.querySelector('.reset-control');
+    const sceneInstruction = document.querySelector('.scene-instruction');
+    const xyzHud = document.querySelector('.xyz-hud');
+    const xyzReadouts = {
+      x: document.querySelector('[data-xyz-readout="x"]'),
+      y: document.querySelector('[data-xyz-readout="y"]'),
+      z: document.querySelector('[data-xyz-readout="z"]')
+    };
 
     function updateMoodUI(mood) {
       const soft = mood === 'evening';
@@ -1378,6 +1366,81 @@
       updateMoodUI(theme === 'dark' ? 'evening' : 'day');
     });
 
+    let freeCam = false;
+    function setFreeCam(enabled) {
+      freeCam = Boolean(enabled);
+      if (freeCam) {
+        controls.minPolarAngle = 0.02;
+        controls.maxPolarAngle = Math.PI - 0.02;
+        controls.minAzimuthAngle = -Infinity;
+        controls.maxAzimuthAngle = Infinity;
+        controls.minDistance = 0.25;
+        controls.maxDistance = 60;
+        controls.screenSpacePanning = true;
+      } else {
+        controls.minPolarAngle = 0.32;
+        controls.maxPolarAngle = Math.PI * 0.48;
+        controls.minAzimuthAngle = -Math.PI * 0.6;
+        controls.maxAzimuthAngle = Math.PI * 0.6;
+        controls.minDistance = 5;
+        controls.maxDistance = 24;
+        controls.screenSpacePanning = false;
+      }
+      controls.update();
+      if (freeCamButton) {
+        freeCamButton.classList.toggle('active', freeCam);
+        freeCamButton.setAttribute('aria-pressed', String(freeCam));
+      }
+      if (xyzHud) {
+        xyzHud.hidden = !freeCam;
+      }
+      if (sceneInstruction) {
+        sceneInstruction.innerHTML = freeCam
+          ? 'FREE XYZ: DRAG ORBIT · RIGHT-DRAG PAN · WASD + Q/E <b>✳</b>'
+          : 'DRAG TO LOOK AROUND <b>↗</b>';
+      }
+    }
+
+    if (freeCamButton) {
+      freeCamButton.addEventListener('click', () => setFreeCam(!freeCam));
+    }
+
+    const keysDown = new Set();
+    window.addEventListener('keydown', (e) => {
+      if (!freeCam || e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = e.target && e.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      const k = e.key.toLowerCase();
+      if (['w', 'a', 's', 'd', 'q', 'e', 'c', ' ', 'shift', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
+        if (k === ' ' || k.startsWith('arrow')) e.preventDefault();
+        keysDown.add(k);
+        resettingCamera = false;
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      keysDown.delete(e.key.toLowerCase());
+    });
+    window.addEventListener('blur', () => keysDown.clear());
+
+    let hudMove = { x: 0, y: 0, z: 0 };
+    document.querySelectorAll('.xyz-step').forEach((btn) => {
+      const axis = btn.getAttribute('data-axis');
+      const dir = Number(btn.getAttribute('data-dir')) || 0;
+      const start = (e) => {
+        if (!freeCam || !axis) return;
+        e.preventDefault();
+        resettingCamera = false;
+        hudMove[axis] = dir;
+      };
+      const stop = () => {
+        if (axis) hudMove[axis] = 0;
+      };
+      btn.addEventListener('pointerdown', start);
+      btn.addEventListener('pointerup', stop);
+      btn.addEventListener('pointerleave', stop);
+      btn.addEventListener('pointercancel', stop);
+    });
+
     let resettingCamera = false;
     controls.addEventListener('start', () => {
       resettingCamera = false;
@@ -1389,10 +1452,46 @@
       });
     }
 
+    const moveVec = new THREE.Vector3();
+    const camForward = new THREE.Vector3();
+    const camRight = new THREE.Vector3();
+    const worldUp = new THREE.Vector3(0, 1, 0);
+
     const clock = new THREE.Clock();
     function animate() {
       requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), 0.05);
+
+      if (freeCam) {
+        const speed = (keysDown.has('shift') ? 10 : 5.5) * dt;
+        moveVec.set(0, 0, 0);
+
+        camera.getWorldDirection(camForward);
+        camForward.y = 0;
+        if (camForward.lengthSq() > 0.0001) camForward.normalize();
+        else camForward.set(0, 0, -1);
+        camRight.crossVectors(camForward, worldUp).normalize();
+
+        if (keysDown.has('w') || keysDown.has('arrowup')) moveVec.addScaledVector(camForward, speed);
+        if (keysDown.has('s') || keysDown.has('arrowdown')) moveVec.addScaledVector(camForward, -speed);
+        if (keysDown.has('d') || keysDown.has('arrowright')) moveVec.addScaledVector(camRight, speed);
+        if (keysDown.has('a') || keysDown.has('arrowleft')) moveVec.addScaledVector(camRight, -speed);
+        if (keysDown.has('e') || keysDown.has(' ')) moveVec.y += speed;
+        if (keysDown.has('q') || keysDown.has('c')) moveVec.y -= speed;
+
+        if (hudMove.x) moveVec.x += hudMove.x * speed;
+        if (hudMove.y) moveVec.y += hudMove.y * speed;
+        if (hudMove.z) moveVec.z += hudMove.z * speed;
+
+        if (moveVec.lengthSq() > 0) {
+          camera.position.add(moveVec);
+          controls.target.add(moveVec);
+        }
+
+        if (xyzReadouts.x) xyzReadouts.x.textContent = camera.position.x.toFixed(1);
+        if (xyzReadouts.y) xyzReadouts.y.textContent = camera.position.y.toFixed(1);
+        if (xyzReadouts.z) xyzReadouts.z.textContent = camera.position.z.toFixed(1);
+      }
 
       if (resettingCamera) {
         const camBlend = 1 - Math.exp(-dt * 6);

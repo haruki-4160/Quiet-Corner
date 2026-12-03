@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eae8dd">
+  <meta name="theme-color" content="#faf6ee">
   <meta name="description" content="Explore a 3D concept for a college relaxation room where students can unwind, de-stress, and refresh.">
   <title>Step Inside — Quiet Corner College Relaxation Room</title>
   <script>
@@ -39,10 +39,18 @@
     <section class="stage" aria-label="Interactive 3D Quiet Corner college relaxation room">
       <div id="scene" class="scene"><div class="loading"><span class="loader"></span><span>Setting a place for you…</span></div></div>
       <div class="scene-top"><span><i></i> QUIET CORNER / 01</span><span class="scene-instruction">DRAG TO LOOK AROUND <b>↗</b></span></div>
-      <div class="scene-bottom"><div class="scene-caption"><span class="caption-icon">✳</span><span><strong>Rest · Unwind · De-stress</strong><small>A plush L-sofa, cloud lounger, floor pouf, and tea table.</small></span></div><div class="scene-controls"><button type="button" class="control active" data-mood="day" aria-pressed="true">Daylight</button><button type="button" class="control" data-mood="evening" aria-pressed="false">Soft light</button><button type="button" class="control reset-control" title="Reset camera" aria-label="Reset camera">⟲</button></div></div>
+      <div class="xyz-hud" hidden aria-label="Free XYZ camera controls">
+        <div class="xyz-hud-head"><span>FREE XYZ CAM</span><small>WASD · Q/E · Right-drag pan</small></div>
+        <div class="xyz-axes">
+          <div class="xyz-axis"><span>X</span><button type="button" class="xyz-step" data-axis="x" data-dir="-1" aria-label="Move camera -X">−</button><strong data-xyz-readout="x">0.0</strong><button type="button" class="xyz-step" data-axis="x" data-dir="1" aria-label="Move camera +X">+</button></div>
+          <div class="xyz-axis"><span>Y</span><button type="button" class="xyz-step" data-axis="y" data-dir="-1" aria-label="Move camera -Y">−</button><strong data-xyz-readout="y">0.0</strong><button type="button" class="xyz-step" data-axis="y" data-dir="1" aria-label="Move camera +Y">+</button></div>
+          <div class="xyz-axis"><span>Z</span><button type="button" class="xyz-step" data-axis="z" data-dir="-1" aria-label="Move camera -Z">−</button><strong data-xyz-readout="z">0.0</strong><button type="button" class="xyz-step" data-axis="z" data-dir="1" aria-label="Move camera +Z">+</button></div>
+        </div>
+      </div>
+      <div class="scene-bottom"><div class="scene-caption"><span class="caption-icon">✳</span><span><strong>Rest · Unwind · De-stress</strong><small>A plush L-sofa, cloud lounger, floor pouf, and tea table.</small></span></div><div class="scene-controls"><button type="button" class="control active" data-mood="day" aria-pressed="true">Daylight</button><button type="button" class="control" data-mood="evening" aria-pressed="false">Soft light</button><button type="button" class="control free-cam-control" data-cam-mode="free" aria-pressed="false" title="Toggle Free XYZ Camera">Free XYZ</button><button type="button" class="control reset-control" title="Reset camera" aria-label="Reset camera">⟲</button></div></div>
       <div class="scene-error" hidden>3D view couldn’t load. Check your connection and refresh to try again.</div>
     </section>
-    <div class="detail-row"><div><span>01 / GET COMFORTABLE</span><p>A fluffy sofa, cushioned lounge chair, and beanbag give students a soft place to rest between classes.</p></div><div><span>02 / UNWIND &amp; RECHARGE</span><p>Settle by the round tea table with a warm drink, rolled throws, and a phone charging point.</p></div><div><span>03 / CHOOSE YOUR CALM</span><p>Soft textures, AC ventilation, calming music, sunlit windows, an open entrance, and plants help melt stress away.</p></div></div>
+    <div class="detail-row"><div><span>01 / GET COMFORTABLE</span><p>A fluffy sofa, cushioned lounge chair, and beanbag give students a soft place to rest between classes.</p></div><div><span>02 / UNWIND &amp; RECHARGE</span><p>Settle by the round tea table with a warm drink, rolled throws, and a phone charging point.</p></div><div><span>03 / CHOOSE YOUR CALM</span><p>Soft textures, AC ventilation, calming music, sunlit windows, a wide-open front, and plants help melt stress away.</p></div></div>
     <footer><a href="quiet-corners.html">Quiet Corner</a><span>3D concept environment · <a href="quiet-corners.html#report-feedback">Report or suggest improvements</a> · © <span id="year"></span></span></footer>
   </main>
   <script src="quiet-corners-theme.js"></script>

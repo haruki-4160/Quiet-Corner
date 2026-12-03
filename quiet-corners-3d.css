@@ -1,37 +1,39 @@
 :root {
   color-scheme: light;
-  --paper: #f4f2ea;
-  --ink: #24362c;
-  --muted: #718075;
-  --green: #315c43;
-  --line: #dfe2d8;
-  --orange: #b77959;
-  --stage-bg: #e6e6da;
-  --stage-border: #daddd1;
-  --stage-shadow: rgba(54, 76, 47, 0.07);
-  --loading-bg: #e7e7dc;
-  --loading-ink: #68756c;
-  --loader-track: #c4cebd;
-  --loader-head: #557653;
-  --scene-top: #6f7b70;
-  --caption-bg: rgba(248, 246, 238, 0.93);
-  --caption-border: #d9ddcf;
-  --caption-shadow: rgba(40, 60, 42, 0.09);
-  --caption-small: #788178;
-  --control-bg: rgba(247, 246, 239, 0.93);
-  --control-border: #e5e7dc;
-  --control-ink: #576659;
-  --control-hover: #ffffff;
-  --control-active-bg: #315c43;
-  --error-bg: rgba(255, 255, 255, 0.78);
-  --error-ink: #6d5546;
-  --detail-title: #9a795e;
-  --detail-text: #6e786f;
-  --footer-ink: #879087;
-  --footer-link: #53694f;
-  --toggle-bg: #eae8dd;
-  --toggle-border: #d2d7ca;
-  --toggle-hover: #dfe3d5;
+  --paper: #faf6ee;
+  --ink: #312c3c;
+  --muted: #6f697c;
+  --green: #588b72;
+  --line: #e4ddd4;
+  --orange: #d48374;
+  --cut-shadow: rgba(58, 46, 70, 0.11);
+  --cut-edge: rgba(255, 255, 255, 0.85);
+  --stage-bg: #f1eadf;
+  --stage-border: #dfd6cb;
+  --stage-shadow: rgba(62, 50, 74, 0.1);
+  --loading-bg: #f3ede3;
+  --loading-ink: #6a6377;
+  --loader-track: #d9e6dd;
+  --loader-head: #588b72;
+  --scene-top: #5e586d;
+  --caption-bg: rgba(250, 235, 194, 0.96);
+  --caption-border: #e5d2a4;
+  --caption-shadow: rgba(65, 52, 74, 0.12);
+  --caption-small: #625b70;
+  --control-bg: rgba(255, 252, 245, 0.95);
+  --control-border: #dfd6cb;
+  --control-ink: #4d475c;
+  --control-hover: #fff8ee;
+  --control-active-bg: #5c9177;
+  --error-bg: rgba(255, 252, 245, 0.92);
+  --error-ink: #8f473c;
+  --detail-title: #cf8273;
+  --detail-text: #655f72;
+  --footer-ink: #7d778a;
+  --footer-link: #588b72;
+  --toggle-bg: #f3ece2;
+  --toggle-border: #dfd5c8;
+  --toggle-hover: #eae0d4;
   --serif: Georgia, 'Times New Roman', serif;
   --sans: 'DM Sans', Arial, sans-serif;
   --display: Manrope, 'DM Sans', sans-serif;
@@ -40,38 +42,40 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #151c18;
-  --ink: #eceae1;
-  --muted: #a2afa6;
-  --green: #72ac87;
-  --line: #29352e;
-  --orange: #e39471;
-  --stage-bg: #1e2722;
-  --stage-border: #2f3c34;
-  --stage-shadow: rgba(0, 0, 0, 0.35);
-  --loading-bg: #1c2420;
-  --loading-ink: #a2afa6;
-  --loader-track: #34443b;
-  --loader-head: #72ac87;
-  --scene-top: #b3bfb5;
-  --caption-bg: rgba(25, 34, 29, 0.9);
-  --caption-border: #36453c;
-  --caption-shadow: rgba(0, 0, 0, 0.36);
-  --caption-small: #a6b2a8;
-  --control-bg: rgba(28, 38, 32, 0.9);
-  --control-border: #38483e;
-  --control-ink: #d4ddd5;
-  --control-hover: #28362e;
-  --control-active-bg: #4b8261;
-  --error-bg: rgba(25, 34, 29, 0.92);
-  --error-ink: #f0b293;
-  --detail-title: #d6a278;
-  --detail-text: #a5b1a7;
-  --footer-ink: #8f9d92;
-  --footer-link: #8ec19e;
-  --toggle-bg: #222d27;
-  --toggle-border: #36443b;
-  --toggle-hover: #2b3931;
+  --paper: #1d1b24;
+  --ink: #f4efe8;
+  --muted: #b8b1c4;
+  --green: #9dd1b5;
+  --line: #343041;
+  --orange: #f0b2a3;
+  --cut-shadow: rgba(8, 6, 14, 0.45);
+  --cut-edge: rgba(255, 255, 255, 0.08);
+  --stage-bg: #262330;
+  --stage-border: #3a3648;
+  --stage-shadow: rgba(8, 6, 14, 0.45);
+  --loading-bg: #23202d;
+  --loading-ink: #b8b1c4;
+  --loader-track: #3b374a;
+  --loader-head: #9dd1b5;
+  --scene-top: #cbc5d6;
+  --caption-bg: rgba(75, 67, 46, 0.94);
+  --caption-border: #665b3f;
+  --caption-shadow: rgba(0, 0, 0, 0.4);
+  --caption-small: #e2d8be;
+  --control-bg: rgba(38, 35, 48, 0.94);
+  --control-border: #403a50;
+  --control-ink: #ede7df;
+  --control-hover: #332f42;
+  --control-active-bg: #9dd1b5;
+  --error-bg: rgba(38, 35, 48, 0.95);
+  --error-ink: #f5c3b6;
+  --detail-title: #f0b2a3;
+  --detail-text: #b8b1c4;
+  --footer-ink: #a69fb4;
+  --footer-link: #9dd1b5;
+  --toggle-bg: #2a2736;
+  --toggle-border: #403b50;
+  --toggle-hover: #353144;
 }
 
 * {
@@ -119,18 +123,28 @@ body {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #315c43;
-  color: #f5f2e9;
+  background: #6ea68b;
+  color: #fffcf5;
   font: 700 17px var(--serif);
   position: relative;
+  box-shadow: 2px 2px 0 var(--cut-shadow);
 }
 
 .mark span {
   position: absolute;
-  color: #e9b27c;
+  color: #fbe5b2;
   font-size: 17px;
   right: 2px;
   top: -3px;
+}
+
+:root[data-theme="dark"] .mark {
+  background: #9dd1b5;
+  color: #1d1b24;
+}
+
+:root[data-theme="dark"] .mark span {
+  color: #4d3735;
 }
 
 .topbar-actions {
@@ -225,8 +239,9 @@ body {
   background: var(--stage-bg);
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--stage-border);
-  box-shadow: 0 20px 50px var(--stage-shadow);
+  border: 1.5px solid var(--stage-border);
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 var(--cut-edge), 7px 8px 0 var(--cut-shadow), 0 22px 48px var(--stage-shadow);
 }
 
 .scene {
@@ -330,8 +345,10 @@ body {
   align-items: center;
   gap: 11px;
   background: var(--caption-bg);
+  border: 1px solid var(--caption-border);
+  border-radius: 5px;
   padding: 11px 15px;
-  box-shadow: 0 5px 20px var(--caption-shadow);
+  box-shadow: 4px 4px 0 var(--cut-shadow), 0 5px 18px var(--caption-shadow);
 }
 
 .caption-icon {
@@ -341,7 +358,7 @@ body {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: #a77b59;
+  color: var(--orange);
 }
 
 .scene-caption > span:last-child {
@@ -369,27 +386,112 @@ body {
   min-width: 40px;
   padding: 0 12px;
   border: 1px solid var(--control-border);
+  border-radius: 4px;
   background: var(--control-bg);
   color: var(--control-ink);
   font: 10px var(--sans);
+  font-weight: 600;
+  box-shadow: 2px 3px 0 var(--cut-shadow);
   cursor: pointer;
-  transition: 0.18s;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
 }
 
 .control:hover {
   background: var(--control-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 4px 0 var(--cut-shadow);
 }
 
 .control.active {
   background: var(--control-active-bg);
-  color: #fff;
+  color: #fffdf7;
   border-color: var(--control-active-bg);
+}
+
+:root[data-theme="dark"] .control.active {
+  color: #1d1b24;
 }
 
 .sound-control,
 .reset-control {
   font-size: 15px;
   padding: 0 10px;
+}
+
+.xyz-hud {
+  position: absolute;
+  right: 17px;
+  top: 46px;
+  z-index: 2;
+  background: var(--control-bg);
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  padding: 9px 11px;
+  box-shadow: 3px 4px 0 var(--cut-shadow);
+  display: grid;
+  gap: 7px;
+  min-width: 192px;
+}
+
+.xyz-hud[hidden] {
+  display: none;
+}
+
+.xyz-hud-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.xyz-hud-head span {
+  font: 700 8px var(--mono);
+  letter-spacing: 1px;
+  color: var(--green);
+}
+
+.xyz-hud-head small {
+  font-size: 8px;
+  color: var(--muted);
+}
+
+.xyz-axes {
+  display: grid;
+  gap: 4px;
+}
+
+.xyz-axis {
+  display: grid;
+  grid-template-columns: 14px 24px 1fr 24px;
+  align-items: center;
+  gap: 5px;
+}
+
+.xyz-axis span {
+  font: 700 9px var(--mono);
+  color: var(--orange);
+}
+
+.xyz-axis strong {
+  font: 500 10px var(--mono);
+  text-align: center;
+  color: var(--ink);
+}
+
+.xyz-step {
+  height: 22px;
+  border: 1px solid var(--control-border);
+  border-radius: 3px;
+  background: var(--toggle-bg);
+  color: var(--ink);
+  font: 700 12px/1 var(--mono);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.xyz-step:hover {
+  background: var(--control-hover);
 }
 
 .scene-error {
@@ -539,6 +641,13 @@ body {
   .reset-control {
     font-size: 14px;
     padding: 0 9px;
+  }
+
+  .xyz-hud {
+    right: 9px;
+    top: 38px;
+    padding: 7px 9px;
+    min-width: 168px;
   }
 
   .detail-row {
