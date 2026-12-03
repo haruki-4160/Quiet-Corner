@@ -19,11 +19,10 @@
   function updateMetaThemeColor(theme) {
     var meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) return;
-    var is3d = document.body && document.body.classList.contains('page-3d');
     if (theme === 'dark') {
-      meta.setAttribute('content', '#151c18');
+      meta.setAttribute('content', '#1d1b24');
     } else {
-      meta.setAttribute('content', is3d ? '#eae8dd' : '#f4f2ea');
+      meta.setAttribute('content', '#faf6ee');
     }
   }
 
