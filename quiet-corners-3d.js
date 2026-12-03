@@ -172,6 +172,51 @@
       bumpScale: 0.025
     });
 
+    const cloudFabricMap = createCanvasTexture((ctx, w, h) => {
+      ctx.fillStyle = '#a8411e';
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 9000; i++) {
+        const light = Math.random() > 0.48;
+        ctx.fillStyle = light ? 'rgba(218,112,68,0.065)' : 'rgba(66,22,8,0.07)';
+        const rx = 1 + Math.random() * 4;
+        const ry = 0.6 + Math.random() * 2.2;
+        ctx.beginPath();
+        ctx.ellipse(Math.random() * w, Math.random() * h, rx, ry, Math.random() * Math.PI, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.strokeStyle = 'rgba(235,145,98,0.09)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < w; i += 4) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, h);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(58,18,6,0.08)';
+      for (let i = 0; i < h; i += 4) {
+        ctx.beginPath();
+        ctx.moveTo(0, i);
+        ctx.lineTo(w, i);
+        ctx.stroke();
+      }
+    }, [5, 5]);
+
+    mats.cloudSofa = new THREE.MeshStandardMaterial({
+      color: '#ffffff',
+      roughness: 0.94,
+      metalness: 0.0,
+      map: cloudFabricMap,
+      bumpMap: cloudFabricMap,
+      bumpScale: 0.02,
+      vertexColors: true
+    });
+
+    mats.cloudPiping = new THREE.MeshStandardMaterial({
+      color: '#842f14',
+      roughness: 0.86,
+      metalness: 0.02
+    });
+
     return mats;
   }
 
@@ -609,23 +654,205 @@
     p.cylinder(tableGroup, 'Table succulent pot', 0.12, 0.095, 0.13, [0.2, 0.84, -0.28], 'pot', 14);
     p.sphere(tableGroup, 'Table succulent leaves', [0.14, 0.1, 0.14], [0.2, 0.95, -0.28], 'leaf2', 14);
 
-    // Plush beanbag across the room facing the L-sofa and tea table, leaving the front entrance clear
-    function addBeanbag(x, z, material, rotateY = 0) {
-      const bag = new THREE.Group();
-      bag.name = 'Beanbag';
-      bag.position.set(x, 0, z);
-      bag.rotation.y = rotateY;
-      lounge.add(bag);
+    // High-definition sculpted cloud sofa lounger facing the tea table & L-sofa
+    function buildCloudSofa(parent, x, z, rotateY = 0, scale = 1.05) {
+      const group = new THREE.Group();
+      group.name = 'CloudSofa';
+      group.position.set(x, 0, z);
+      group.rotation.y = rotateY;
+      group.scale.setScalar(scale);
+      parent.add(group);
 
-      const base = p.sphere(bag, 'Beanbag seat', [1.15, 0.62, 0.9], [0, 0.56, 0], material, 28);
-      base.rotation.z = -0.08;
-      const back = p.sphere(bag, 'Beanbag back cushion', [0.74, 0.68, 0.78], [-0.04, 0.96, -0.18], material, 26);
-      back.rotation.z = -0.12;
-      const pillow = p.sphere(bag, 'Beanbag pillow', [0.44, 0.18, 0.4], [0.08, 1.08, 0.28], 'linen', 20);
-      pillow.rotation.x = 0.28;
+      const radialSegs = 128;
+      const topRings = 36;
+      const seamRings = 2;
+      const skirtRings = 12;
+      const bottomRings = 8;
+      const totalRings = topRings + seamRings + skirtRings + bottomRings + 1;
+
+      const rx = 1.1;
+      const rz = 1.04;
+      const pitX = -0.02;
+      const pitZ = 0.16;
+      const yPit = 0.31;
+      const yBaseWaist = 0.41;
+
+      const ringVertices = [];
+      const waistPoints = [];
+
+      const evalWaistRadius = (theta) => {
+        const organic = 1 + 0.018 * Math.sin(theta * 2 + 0.4) + 0.01 * Math.cos(theta * 3 - 0.7);
+        return { wx: rx * organic, wz: rz * organic };
+      };
+
+      const evalWaistY = (theta) => {
+        const back = -Math.sin(theta);
+        return yBaseWaist + 0.028 * Math.max(0, back) + 0.01 * Math.sin(theta * 3 + 0.5);
+      };
+
+      // Build profile rings from sunken seat center -> waist seam -> skirt -> flat bottom center
+      for (let r = 0; r < totalRings; r++) {
+        const ring = [];
+        for (let j = 0; j <= radialSegs; j++) {
+          const u = j / radialSegs;
+          const theta = u * Math.PI * 2;
+          const cosT = Math.cos(theta);
+          const sinT = Math.sin(theta);
+          const back = -sinT;
+          const back01 = Math.max(0, Math.min(1, (back + 0.35) / 1.35));
+          const { wx, wz } = evalWaistRadius(theta);
+          const yWaist = evalWaistY(theta);
+
+          let px = 0;
+          let py = 0;
+          let pz = 0;
+          let ao = 1;
+          let vCoord = 0;
+
+          if (r <= topRings) {
+            const s = r / topRings;
+            const radialEase = Math.pow(s, 0.94);
+            const lipBulge = 1 + 0.035 * Math.sin(s * Math.PI);
+            const targetX = wx * cosT * lipBulge;
+            const targetZ = wz * sinT * lipBulge;
+            px = pitX * (1 - radialEase) + targetX * radialEase;
+            pz = pitZ * (1 - radialEase) + targetZ * radialEase;
+
+            const asym =
+              0.085 * Math.sin(theta * 2 + 0.75) +
+              0.07 * Math.exp(-Math.pow(theta + 0.95, 2) * 2.1);
+            const yPeak = 0.57 + 0.62 * Math.pow(back01, 1.32) + asym * back01;
+            const bowl = Math.pow(s, 1.28);
+            const dome = Math.sin(bowl * Math.PI);
+            const baseBlend = yPit * (1 - s) + yWaist * s;
+            const ySmooth = baseBlend + (yPeak - (yPit + yWaist) * 0.5) * dome;
+
+            // Multi-frequency organic radial cloth gathers and backrest folds
+            const foldEnv = Math.sin(Math.pow(s, 0.88) * Math.PI) * (0.32 + 0.68 * back01);
+            const wTheta = theta + 0.28 * Math.sin(theta * 3 + 0.4) + 0.14 * Math.cos(theta * 5 - 0.8);
+            const f1 = Math.sin(wTheta * 11 + s * 1.45);
+            const crease1 = f1 < 0 ? -Math.pow(-f1, 0.66) : Math.pow(f1, 1.25) * 0.65;
+            const f2 = Math.sin(wTheta * 23 - s * 2.5 + 1.1);
+            const crease2 = f2 < 0 ? -Math.pow(-f2, 0.72) : Math.pow(f2, 1.2) * 0.5;
+            const f3 = Math.sin(s * 15 + Math.cos(theta * 4) * 1.9) * back01;
+            const disp = foldEnv * (0.048 * crease1 + 0.022 * crease2 + 0.012 * f3);
+
+            // Push folds outward along radial slope + upward
+            const radialPush = disp * 0.42 * (1 - s * 0.4);
+            px += cosT * radialPush;
+            pz += sinT * radialPush;
+            py = ySmooth + disp;
+
+            // Baked vertex AO for deep seat bowl and cloth fold valleys
+            const pitShade = 0.16 * (1 - Math.min(1, s / 0.45));
+            const foldShade = THREE.MathUtils.clamp(disp * 2.4, -0.22, 0.08);
+            ao = THREE.MathUtils.clamp(0.96 - pitShade + foldShade, 0.58, 1.04);
+            vCoord = s * 0.65;
+          } else if (r <= topRings + seamRings) {
+            // Stitched waist tuck groove
+            const seamT = (r - topRings) / seamRings;
+            const tuck = 1 - 0.018 * Math.sin(seamT * Math.PI);
+            px = wx * cosT * tuck;
+            pz = wz * sinT * tuck;
+            py = yWaist - seamT * 0.018;
+            ao = 0.78 + 0.12 * Math.abs(seamT - 0.5) * 2;
+            vCoord = 0.65 + seamT * 0.03;
+
+            if (r === topRings + 1 && j < radialSegs) {
+              waistPoints.push(new THREE.Vector3(wx * cosT * 0.992, yWaist - 0.008, wz * sinT * 0.992));
+            }
+          } else if (r <= topRings + seamRings + skirtRings) {
+            // Plump lower drum skirt curving softly to floor edge
+            const k = (r - topRings - seamRings) / skirtRings;
+            const belly = 1 + 0.032 * Math.sin(k * Math.PI * 0.85) - 0.045 * Math.pow(k, 3.2);
+            const ripple = 0.004 * Math.sin(theta * 14 + k * 2.0) * (1 - k);
+            px = wx * cosT * (belly + ripple);
+            pz = wz * sinT * (belly + ripple);
+            py = Math.max(0.035, (yWaist - 0.018) * (1 - k) + 0.025 * Math.sin(k * Math.PI));
+            if (r === topRings + seamRings + skirtRings) py = 0.04;
+            ao = THREE.MathUtils.clamp(0.95 - 0.18 * Math.pow(k, 2.2), 0.72, 0.98);
+            vCoord = 0.68 + k * 0.25;
+          } else {
+            // Rounded floor fillet closing flat at y = 0
+            const b = (r - topRings - seamRings - skirtRings) / bottomRings;
+            const rad = 0.955 * (1 - b);
+            px = wx * cosT * rad;
+            pz = wz * sinT * rad;
+            py = 0.04 * Math.pow(1 - b, 1.8);
+            ao = 0.58;
+            vCoord = 0.93 + b * 0.07;
+          }
+
+          ring.push({ x: px, y: py, z: pz, ao, u: u * 2.0, v: vCoord });
+        }
+        ringVertices.push(ring);
+      }
+
+      const positions = [];
+      const uvs = [];
+      const colors = [];
+      const indices = [];
+
+      for (let r = 0; r < totalRings; r++) {
+        for (let j = 0; j <= radialSegs; j++) {
+          const vert = ringVertices[r][j];
+          positions.push(vert.x, vert.y, vert.z);
+          uvs.push(vert.u, vert.v);
+          colors.push(vert.ao, vert.ao, vert.ao);
+        }
+      }
+
+      const stride = radialSegs + 1;
+      for (let r = 0; r < totalRings - 1; r++) {
+        for (let j = 0; j < radialSegs; j++) {
+          const a = r * stride + j;
+          const b = (r + 1) * stride + j;
+          const c = (r + 1) * stride + (j + 1);
+          const d = r * stride + (j + 1);
+          indices.push(a, d, b);
+          indices.push(d, c, b);
+        }
+      }
+
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+      geometry.setIndex(indices);
+      geometry.computeVertexNormals();
+
+      // Weld normals smoothly across the theta = 0 / 2pi seam column
+      const normAttr = geometry.attributes.normal;
+      for (let r = 0; r < totalRings; r++) {
+        const i0 = r * stride;
+        const i1 = r * stride + radialSegs;
+        const nx = normAttr.getX(i0) + normAttr.getX(i1);
+        const ny = normAttr.getY(i0) + normAttr.getY(i1);
+        const nz = normAttr.getZ(i0) + normAttr.getZ(i1);
+        const len = Math.hypot(nx, ny, nz) || 1;
+        normAttr.setXYZ(i0, nx / len, ny / len, nz / len);
+        normAttr.setXYZ(i1, nx / len, ny / len, nz / len);
+      }
+      normAttr.needsUpdate = true;
+
+      const cloudMesh = new THREE.Mesh(geometry, mats.cloudSofa);
+      cloudMesh.name = 'CloudSofaBody';
+      cloudMesh.castShadow = true;
+      cloudMesh.receiveShadow = true;
+      group.add(cloudMesh);
+
+      // Circumferential stitched piping seam cord around the waist
+      const pipingCurve = new THREE.CatmullRomCurve3(waistPoints, true);
+      const pipingGeo = new THREE.TubeGeometry(pipingCurve, radialSegs, 0.013, 6, true);
+      const pipingMesh = new THREE.Mesh(pipingGeo, mats.cloudPiping);
+      pipingMesh.name = 'CloudSofaPiping';
+      pipingMesh.castShadow = true;
+      group.add(pipingMesh);
+
+      return group;
     }
 
-    addBeanbag(-2.25, 1.15, 'chair', 0.72);
+    buildCloudSofa(lounge, -2.25, 1.15, 0.92, 1.05);
 
     return loadSofaModel(lounge, p, mats, rugTop);
   }
