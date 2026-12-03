@@ -22,32 +22,32 @@
     },
     moods: {
       day: {
-        bg: '#e5e4d8',
-        fogNear: 16,
-        fogFar: 32,
-        sunIntensity: 1.8,
-        ambientIntensity: 0.9,
-        fillIntensity: 2.6,
-        windowColor: '#f4e6c8',
-        windowIntensity: 0.9,
-        pendantIntensity: 3.4,
-        stringIntensity: 1.3,
-        bulbEmissive: 1.25,
-        exposure: 1.12
+        bg: '#ebe8dd',
+        fogNear: 18,
+        fogFar: 35,
+        sunIntensity: 1.55,
+        ambientIntensity: 1.02,
+        fillIntensity: 2.5,
+        windowColor: '#f8ecd4',
+        windowIntensity: 0.95,
+        pendantIntensity: 3.1,
+        stringIntensity: 1.2,
+        bulbEmissive: 1.2,
+        exposure: 1.1
       },
       evening: {
-        bg: '#2e3838',
-        fogNear: 13,
-        fogFar: 27,
-        sunIntensity: 0.32,
-        ambientIntensity: 0.52,
-        fillIntensity: 1.1,
-        windowColor: '#7d94a8',
-        windowIntensity: 0.35,
-        pendantIntensity: 5.4,
+        bg: '#2c3535',
+        fogNear: 14,
+        fogFar: 29,
+        sunIntensity: 0.28,
+        ambientIntensity: 0.56,
+        fillIntensity: 1.15,
+        windowColor: '#849bae',
+        windowIntensity: 0.38,
+        pendantIntensity: 5.2,
         stringIntensity: 2.4,
         bulbEmissive: 2.0,
-        exposure: 0.94
+        exposure: 0.96
       }
     }
   };
@@ -98,93 +98,123 @@
       return mats[name];
     };
 
-    addMat('wall', '#e8dfcc');
-    addMat('trim', '#f5eddd');
-    addMat('wood', '#9a7758');
-    addMat('woodLight', '#bc9871');
-    addMat('floor', '#b79570');
-    addMat('floor2', '#c4a17a');
-    addMat('green', '#536d4d');
-    addMat('greenLight', '#7d9369');
-    addMat('skyBackdrop', '#d9e3d2', 0.95);
-    addMat('leaf', '#68855d');
-    addMat('leaf2', '#84976a');
-    addMat('pot', '#b8795c');
-    addMat('pot2', '#d2b38a');
-    addMat('chair', '#b77357');
-    addMat('chair2', '#c27d5e');
-    addMat('sage', '#78876c');
-    addMat('linen', '#e8d5b1');
-    addMat('rug', '#d9d0bc');
-    addMat('rugLine', '#b9b69f');
-    addMat('black', '#45483e');
-    addMat('brass', '#b9935a', 0.4, { metalness: 0.35 });
-    addMat('glass', '#bfdbd9', 0.25, { transparent: true, opacity: 0.5 });
-    addMat('bulb', '#fff0c4', 0.4, { emissive: '#ffc765', emissiveIntensity: 1.25 });
-    addMat('shade', '#373c35', 0.6, { side: THREE.DoubleSide });
-    addMat('roseFabric', '#bd806a', 1);
-    addMat('sageFabric', '#7e8c71', 1);
+    addMat('wall', '#ece5d6', 0.95);
+    addMat('trim', '#f6efe2', 0.85);
+    addMat('wood', '#a58363', 0.82);
+    addMat('woodLight', '#c7a783', 0.8);
+    addMat('floor', '#c6a782', 0.84);
+    addMat('floor2', '#cfb18c', 0.84);
+    addMat('green', '#5c7756', 0.88);
+    addMat('greenLight', '#859c72', 0.9);
+    addMat('skyBackdrop', '#dde6d6', 0.96);
+    addMat('leaf', '#6f8c65', 0.84);
+    addMat('leaf2', '#8aa072', 0.84);
+    addMat('pot', '#c18569', 0.86);
+    addMat('pot2', '#dac09c', 0.82);
+    addMat('chair', '#c3856b', 0.95);
+    addMat('chair2', '#cc9077', 0.95);
+    addMat('sage', '#84967b', 0.94);
+    addMat('linen', '#ede0ca', 0.96);
+    addMat('rug', '#e4dccb', 1.0);
+    addMat('rugLine', '#c2c4b0', 1.0);
+    addMat('black', '#4c4f46', 0.72);
+    addMat('brass', '#c49f68', 0.38, { metalness: 0.32 });
+    addMat('glass', '#c8e1df', 0.22, { transparent: true, opacity: 0.45 });
+    addMat('bulb', '#fff3cf', 0.35, { emissive: '#ffcf78', emissiveIntensity: 1.2 });
+    addMat('shade', '#e7dcc6', 0.88, { side: THREE.DoubleSide });
+    addMat('roseFabric', '#cca08f', 1.0);
+    addMat('sageFabric', '#8da18b', 1.0);
 
+    // Soft linen-washed limewash wall texture
     const plasterMap = createCanvasTexture((ctx, w, h) => {
-      ctx.fillStyle = '#dfd7c8';
+      ctx.fillStyle = '#ece5d6';
       ctx.fillRect(0, 0, w, h);
-      for (let i = 0; i < 12000; i++) {
-        const shade = Math.random() > 0.52 ? '255,250,239' : '107,96,79';
-        const alpha = Math.random() * 0.1;
+      for (let i = 0; i < 14000; i++) {
+        const shade = Math.random() > 0.5 ? '255,252,244' : '152,140,121';
+        const alpha = Math.random() * 0.055;
         ctx.fillStyle = `rgba(${shade},${alpha})`;
-        const r = 0.3 + Math.random() * 2.2;
+        const r = 0.8 + Math.random() * 3.5;
         ctx.beginPath();
-        ctx.ellipse(Math.random() * w, Math.random() * h, r * 2.8, r, Math.random() * Math.PI, 0, Math.PI * 2);
+        ctx.ellipse(Math.random() * w, Math.random() * h, r * 3.2, r * 1.4, Math.random() * Math.PI, 0, Math.PI * 2);
         ctx.fill();
       }
     }, [3, 2]);
 
     mats.wall.map = plasterMap;
     mats.wall.bumpMap = plasterMap;
-    mats.wall.bumpScale = 0.055;
+    mats.wall.bumpScale = 0.022;
     mats.wall.needsUpdate = true;
 
-    const sofaFabricMap = createCanvasTexture((ctx, w, h) => {
-      ctx.fillStyle = '#d5c2a9';
+    // Soft pale-oak wood grain texture for flooring & warm timber furniture
+    const woodFloorMap = createCanvasTexture((ctx, w, h) => {
+      ctx.fillStyle = '#cbb08d';
       ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = 'rgba(255,248,235,.18)';
-      ctx.lineWidth = 1;
-      for (let i = 0; i < w; i += 5) {
-        ctx.beginPath();
-        ctx.moveTo(i, 0);
-        ctx.lineTo(i + 16, h);
-        ctx.stroke();
+      for (let y = 0; y < h; y += 3) {
+        const tone = Math.sin(y * 0.08) * 6 + (Math.random() - 0.5) * 8;
+        ctx.fillStyle = tone > 0 ? 'rgba(246,232,210,0.08)' : 'rgba(132,102,72,0.06)';
+        ctx.fillRect(0, y, w, 2);
       }
-      ctx.strokeStyle = 'rgba(92,76,60,.1)';
-      for (let i = 0; i < w; i += 6) {
+      for (let i = 0; i < 240; i++) {
+        ctx.strokeStyle = Math.random() > 0.5 ? 'rgba(138,104,72,0.08)' : 'rgba(248,236,216,0.07)';
+        ctx.lineWidth = 0.8 + Math.random() * 1.6;
+        const y = Math.random() * h;
         ctx.beginPath();
-        ctx.moveTo(0, i);
-        ctx.lineTo(w, i + 11);
+        ctx.moveTo(0, y);
+        ctx.bezierCurveTo(w * 0.33, y + (Math.random() - 0.5) * 10, w * 0.66, y + (Math.random() - 0.5) * 10, w, y);
         ctx.stroke();
       }
     }, [2, 2]);
 
-    mats.sofaFabric = new THREE.MeshStandardMaterial({
-      color: '#d7c3a8',
-      roughness: 1,
-      map: sofaFabricMap,
-      bumpMap: sofaFabricMap,
-      bumpScale: 0.025
-    });
+    mats.floor.map = woodFloorMap;
+    mats.floor.bumpMap = woodFloorMap;
+    mats.floor.bumpScale = 0.014;
+    mats.floor.needsUpdate = true;
 
-    const cloudFabricMap = createCanvasTexture((ctx, w, h) => {
-      ctx.fillStyle = '#a8411e';
+    mats.woodLight.map = woodFloorMap;
+    mats.woodLight.bumpMap = woodFloorMap;
+    mats.woodLight.bumpScale = 0.01;
+    mats.woodLight.needsUpdate = true;
+
+    // Plush woven boucle rug texture (soft oatmeal ivory with gentle heathered fiber)
+    const rugWeaveMap = createCanvasTexture((ctx, w, h) => {
+      ctx.fillStyle = '#e6dfd0';
       ctx.fillRect(0, 0, w, h);
-      for (let i = 0; i < 9000; i++) {
-        const light = Math.random() > 0.48;
-        ctx.fillStyle = light ? 'rgba(218,112,68,0.065)' : 'rgba(66,22,8,0.07)';
-        const rx = 1 + Math.random() * 4;
-        const ry = 0.6 + Math.random() * 2.2;
+      for (let i = 0; i < 16000; i++) {
+        const light = Math.random() > 0.45;
+        ctx.fillStyle = light ? 'rgba(255,252,245,0.14)' : 'rgba(156,148,132,0.1)';
+        const rx = 1.2 + Math.random() * 2.6;
+        const ry = 0.8 + Math.random() * 1.8;
         ctx.beginPath();
         ctx.ellipse(Math.random() * w, Math.random() * h, rx, ry, Math.random() * Math.PI, 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.strokeStyle = 'rgba(235,145,98,0.09)';
+      ctx.strokeStyle = 'rgba(176,174,154,0.16)';
+      ctx.lineWidth = 2;
+      for (let x = 0; x < w; x += 32) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+        ctx.stroke();
+      }
+    }, [4, 4]);
+
+    mats.rug.map = rugWeaveMap;
+    mats.rug.bumpMap = rugWeaveMap;
+    mats.rug.bumpScale = 0.032;
+    mats.rug.needsUpdate = true;
+
+    // Soft oatmeal chenille / boucle fabric for L-sofa
+    const sofaFabricMap = createCanvasTexture((ctx, w, h) => {
+      ctx.fillStyle = '#e5dac9';
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 12000; i++) {
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,252,244,0.14)' : 'rgba(150,136,118,0.08)';
+        const r = 0.8 + Math.random() * 2.0;
+        ctx.beginPath();
+        ctx.arc(Math.random() * w, Math.random() * h, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.strokeStyle = 'rgba(255,250,240,0.12)';
       ctx.lineWidth = 1;
       for (let i = 0; i < w; i += 4) {
         ctx.beginPath();
@@ -192,29 +222,102 @@
         ctx.lineTo(i, h);
         ctx.stroke();
       }
-      ctx.strokeStyle = 'rgba(58,18,6,0.08)';
+      ctx.strokeStyle = 'rgba(128,114,96,0.07)';
       for (let i = 0; i < h; i += 4) {
         ctx.beginPath();
         ctx.moveTo(0, i);
         ctx.lineTo(w, i);
         ctx.stroke();
       }
-    }, [5, 5]);
+    }, [3, 3]);
+
+    mats.sofaFabric = new THREE.MeshStandardMaterial({
+      color: '#e8dfd1',
+      roughness: 1.0,
+      map: sofaFabricMap,
+      bumpMap: sofaFabricMap,
+      bumpScale: 0.024
+    });
+
+    // Helper for soothing brushed linen/velvet upholstery textures
+    function createSoftUpholsteryMap(baseHex, lightRgba, darkRgba) {
+      return createCanvasTexture((ctx, w, h) => {
+        ctx.fillStyle = baseHex;
+        ctx.fillRect(0, 0, w, h);
+        for (let i = 0; i < 11000; i++) {
+          ctx.fillStyle = Math.random() > 0.48 ? lightRgba : darkRgba;
+          const rx = 1 + Math.random() * 3.4;
+          const ry = 0.7 + Math.random() * 2.0;
+          ctx.beginPath();
+          ctx.ellipse(Math.random() * w, Math.random() * h, rx, ry, Math.random() * Math.PI, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.strokeStyle = lightRgba;
+        ctx.lineWidth = 0.9;
+        for (let i = 0; i < w; i += 5) {
+          ctx.beginPath();
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i, h);
+          ctx.stroke();
+        }
+      }, [3, 3]);
+    }
+
+    const sageWeaveMap = createSoftUpholsteryMap('#92a690', 'rgba(224,236,220,0.09)', 'rgba(84,104,82,0.08)');
+    mats.sageFabric.map = sageWeaveMap;
+    mats.sageFabric.bumpMap = sageWeaveMap;
+    mats.sageFabric.bumpScale = 0.018;
+    mats.sageFabric.needsUpdate = true;
+
+    const roseWeaveMap = createSoftUpholsteryMap('#cfa392', 'rgba(248,228,218,0.09)', 'rgba(136,92,78,0.08)');
+    mats.roseFabric.map = roseWeaveMap;
+    mats.roseFabric.bumpMap = roseWeaveMap;
+    mats.roseFabric.bumpScale = 0.018;
+    mats.roseFabric.needsUpdate = true;
+
+    const linenWeaveMap = createSoftUpholsteryMap('#eee2cf', 'rgba(255,252,246,0.12)', 'rgba(170,154,132,0.07)');
+    mats.linen.map = linenWeaveMap;
+    mats.linen.bumpMap = linenWeaveMap;
+    mats.linen.bumpScale = 0.015;
+    mats.linen.needsUpdate = true;
+
+    // Soft velvety dusty-clay / warm blush chenille texture for the sculpted Cloud Sofa
+    const cloudFabricMap = createCanvasTexture((ctx, w, h) => {
+      ctx.fillStyle = '#c59280';
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 12000; i++) {
+        const light = Math.random() > 0.48;
+        ctx.fillStyle = light ? 'rgba(242,208,194,0.085)' : 'rgba(128,82,66,0.07)';
+        const rx = 1.2 + Math.random() * 3.8;
+        const ry = 0.8 + Math.random() * 2.2;
+        ctx.beginPath();
+        ctx.ellipse(Math.random() * w, Math.random() * h, rx, ry, Math.random() * Math.PI, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.strokeStyle = 'rgba(248,220,208,0.06)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < w; i += 4) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, h);
+        ctx.stroke();
+      }
+    }, [4, 4]);
 
     mats.cloudSofa = new THREE.MeshStandardMaterial({
       color: '#ffffff',
-      roughness: 0.94,
+      roughness: 0.98,
       metalness: 0.0,
       map: cloudFabricMap,
       bumpMap: cloudFabricMap,
-      bumpScale: 0.02,
+      bumpScale: 0.022,
       vertexColors: true
     });
 
     mats.cloudPiping = new THREE.MeshStandardMaterial({
-      color: '#842f14',
-      roughness: 0.86,
-      metalness: 0.02
+      color: '#a87867',
+      roughness: 0.9,
+      metalness: 0.0
     });
 
     return mats;
@@ -323,7 +426,7 @@
     p.box(shell, 'Ceiling perimeter back beam', [12.15, 0.18, 0.3], [-0.06, 6.41, -4.85], 'woodLight', true, true);
     p.box(shell, 'Ceiling perimeter left beam', [0.3, 0.18, 5.2], [-5.85, 6.41, -2.4], 'woodLight', true, true);
     p.box(shell, 'Left ceiling joist', [0.22, 0.18, 5.15], [-3.6, 6.41, -2.275], 'woodLight', true, true);
-    p.box(shell, 'Lounge ceiling joist', [0.22, 0.18, 5.15], [3.1, 6.41, -2.275], 'woodLight', true, true);
+    p.box(shell, 'Lounge ceiling joist', [0.22, 0.18, 5.15], [2.95, 6.41, -2.275], 'woodLight', true, true);
   }
 
   function buildWindowAndGarden(room, p) {
@@ -455,11 +558,15 @@
     relaxCorner.name = 'RelaxationCorner';
     room.add(relaxCorner);
 
-    // Cozy cushioned lounge armchair in the sunny window reading nook
+    // Soft round woven accent mat grounding the sunlit window nook
+    const nookMatTop = 0.022;
+    p.cylinder(relaxCorner, 'Window nook mat', 1.32, 1.32, nookMatTop, [-2.65, nookMatTop / 2, -2.5], 'rug', 36, false, true);
+
+    // Cozy cushioned lounge armchair in the sunny window nook angled toward the room center
     const loungeChair = new THREE.Group();
     loungeChair.name = 'LoungeArmchair';
-    loungeChair.position.set(-3.85, 0, -2.05);
-    loungeChair.rotation.y = 0.62;
+    loungeChair.position.set(-2.55, nookMatTop, -2.55);
+    loungeChair.rotation.y = 0.45;
     relaxCorner.add(loungeChair);
 
     for (const dx of [-0.48, 0.48]) {
@@ -478,21 +585,41 @@
     accentPillow.rotation.set(-0.22, -0.12, 0.08);
 
     // Small wooden charging side stand beside the armchair and wall outlet
-    const standX = -4.95;
-    const standZ = -1.2;
-    p.cylinder(relaxCorner, 'Side stand top', 0.38, 0.38, 0.07, [standX, 0.62, standZ], 'woodLight', 20);
+    const standX = -4.45;
+    const standZ = -2.35;
+    p.cylinder(relaxCorner, 'Side stand top', 0.4, 0.4, 0.07, [standX, 0.62, standZ], 'woodLight', 22);
     for (let i = 0; i < 3; i++) {
       const a = (i / 3) * Math.PI * 2 + 0.3;
-      p.cylinder(relaxCorner, 'Side stand leg', 0.035, 0.025, 0.585, [standX + Math.cos(a) * 0.22, 0.292, standZ + Math.sin(a) * 0.22], 'wood', 10);
+      p.cylinder(relaxCorner, 'Side stand leg', 0.035, 0.025, 0.585, [standX + Math.cos(a) * 0.23, 0.292, standZ + Math.sin(a) * 0.23], 'wood', 10);
     }
-    p.box(relaxCorner, 'Phone charging pad', [0.24, 0.035, 0.16], [standX, 0.672, standZ], 'black');
+    p.box(relaxCorner, 'Phone charging pad', [0.24, 0.035, 0.16], [standX + 0.08, 0.672, standZ + 0.08], 'black');
+    p.cylinder(relaxCorner, 'Warm aroma candle', 0.075, 0.07, 0.14, [standX - 0.12, 0.725, standZ - 0.08], 'linen', 14);
+    p.sphere(relaxCorner, 'Candle glow', [0.03, 0.04, 0.03], [standX - 0.12, 0.81, standZ - 0.08], 'bulb', 10, false, false);
 
-    // Wall-mounted charging point flush on the left return wall (X = -5.875, Z = -1.25)
-    p.box(relaxCorner, 'Charging point plate', [0.06, 0.48, 0.42], [-5.845, 1.15, -1.25], 'trim');
+    // Soft round woven floor cushion / pouf along the left relaxation area
+    const pouf = new THREE.Group();
+    pouf.name = 'FloorPouf';
+    pouf.position.set(-4.55, 0, -0.35);
+    relaxCorner.add(pouf);
+    p.sphere(pouf, 'Pouf cushion body', [0.56, 0.24, 0.56], [0, 0.21, 0], 'linen', 24);
+    p.sphere(pouf, 'Pouf top tuft', [0.36, 0.1, 0.36], [0, 0.36, 0], 'sageFabric', 20);
+
+    // Soothing framed botanical & acoustic panels on the left wall
+    [
+      { z: -3.1, fill: 'sageFabric', accent: 'linen' },
+      { z: -1.55, fill: 'roseFabric', accent: 'linen' }
+    ].forEach((panel, idx) => {
+      p.box(relaxCorner, `Wall frame ${idx + 1}`, [0.05, 1.18, 0.92], [-5.85, 3.35, panel.z], 'woodLight');
+      p.box(relaxCorner, `Wall mat ${idx + 1}`, [0.055, 1.02, 0.76], [-5.845, 3.35, panel.z], panel.accent);
+      p.box(relaxCorner, `Wall art ${idx + 1}`, [0.06, 0.72, 0.52], [-5.84, 3.35, panel.z], panel.fill);
+    });
+
+    // Wall-mounted charging point flush on the left return wall (X = -5.875, Z = -2.35)
+    p.box(relaxCorner, 'Charging point plate', [0.06, 0.48, 0.42], [-5.845, 1.15, -2.35], 'trim');
     for (const dz of [-0.08, 0.08]) {
-      p.sphere(relaxCorner, 'Outlet socket', [0.018, 0.036, 0.036], [-5.812, 1.19, -1.25 + dz], 'black', 10);
+      p.sphere(relaxCorner, 'Outlet socket', [0.018, 0.036, 0.036], [-5.812, 1.19, -2.35 + dz], 'black', 10);
     }
-    p.sphere(relaxCorner, 'Charging status dot', [0.012, 0.018, 0.018], [-5.812, 1.03, -1.25], 'green', 10);
+    p.sphere(relaxCorner, 'Charging status dot', [0.012, 0.018, 0.018], [-5.812, 1.03, -2.35], 'green', 10);
   }
 
   function buildProceduralFallbackSofa(parent, p, rugTop) {
@@ -513,9 +640,9 @@
     sofaAnchor.name = 'ProvidedSofa';
     parent.add(sofaAnchor);
 
-    const targetMinX = -0.35;
-    const targetMinZ = -4.35;
-    const sofaScale = 0.88;
+    const targetMinX = -0.15;
+    const targetMinZ = -4.25;
+    const sofaScale = 0.85;
 
     const upgradeMaterial = (srcMat) => {
       if (!srcMat) return mats.sofaFabric;
@@ -558,6 +685,14 @@
         targetMinZ - box.min.z
       );
       sofaAnchor.add(obj);
+
+      // Soft accent throw pillows nestled into the L-sofa corners
+      const pillow1 = p.sphere(sofaAnchor, 'Sofa sage pillow', [0.3, 0.28, 0.15], [targetMinX + 1.15, rugTop + 0.62, targetMinZ + 0.92], 'sageFabric', 20);
+      pillow1.rotation.set(-0.24, 0.35, -0.14);
+      const pillow2 = p.sphere(sofaAnchor, 'Sofa blush pillow', [0.29, 0.27, 0.15], [targetMinX + 4.05, rugTop + 0.62, targetMinZ + 0.88], 'roseFabric', 20);
+      pillow2.rotation.set(-0.22, -0.28, 0.14);
+      const pillow3 = p.sphere(sofaAnchor, 'Sofa linen pillow', [0.27, 0.25, 0.14], [targetMinX + 0.85, rugTop + 0.6, targetMinZ + 2.55], 'linen', 20);
+      pillow3.rotation.set(0.18, 1.25, -0.15);
     };
 
     if (typeof THREE.MTLLoader !== 'function' || typeof THREE.OBJLoader !== 'function') {
@@ -616,16 +751,19 @@
     lounge.name = 'LoungeZone';
     room.add(lounge);
 
-    // Large striped area rug anchoring the entire L-sofa + tea table hub (X [-1.15, 5.25], Z [-4.50, 1.60])
+    // Large soft woven area rug anchoring the L-sofa + tea table hub (X [-0.95, 5.25], Z [-4.05, 1.45])
     const rugTop = 0.024;
-    p.box(lounge, 'Striped rug', [6.4, rugTop, 6.1], [2.05, rugTop / 2, -1.45], 'rug', false, true);
-    for (let x = -0.9; x <= 5.0; x += 0.54) {
-      p.box(lounge, 'Rug stripe', [0.026, 0.005, 6.0], [x, rugTop + 0.0025, -1.45], 'rugLine', false, true);
+    p.box(lounge, 'Striped rug', [6.2, rugTop, 5.5], [2.15, rugTop / 2, -1.3], 'rug', false, true);
+    for (let x = -0.7; x <= 4.95; x += 0.56) {
+      p.box(lounge, 'Rug stripe', [0.024, 0.004, 5.38], [x, rugTop + 0.002, -1.3], 'rugLine', false, true);
+    }
+    for (const fringeZ of [-4.08, 1.48]) {
+      p.box(lounge, 'Rug fringe border', [6.2, 0.012, 0.08], [2.15, 0.006, fringeZ], 'linen', false, true);
     }
 
     // Low round tea table nestled inside the L-sofa pocket directly beneath the pendant lamp
-    const tableX = 3.15;
-    const tableZ = -0.85;
+    const tableX = 2.95;
+    const tableZ = -0.95;
     const tableGroup = new THREE.Group();
     tableGroup.name = 'TeaTableGroup';
     tableGroup.position.set(tableX, rugTop, tableZ);
@@ -852,7 +990,7 @@
       return group;
     }
 
-    buildCloudSofa(lounge, -2.25, 1.15, 0.92, 1.05);
+    buildCloudSofa(lounge, -2.05, 1.55, 0.88, 1.02);
 
     return loadSofaModel(lounge, p, mats, rugTop);
   }
@@ -890,10 +1028,14 @@
       }
     }
 
-    addPlant(-5.25, -3.15, 1.2);
-    addPlant(5.45, -3.55, 1.35);
-    addPlant(5.05, 1.25, 0.92);
-    addPlant(-0.95, -4.15, 0.85);
+    addPlant(-5.25, -3.45, 1.05);
+    addPlant(-5.25, 1.15, 1.15);
+    addPlant(5.3, 0.95, 1.25);
+    addPlant(-0.85, -4.15, 0.85);
+
+    // Small potted greenery resting on the sunny window sill
+    p.cylinder(plants, 'Window sill pot', 0.14, 0.11, 0.18, [-3.2, 2.32, -4.78], 'pot2', 14);
+    p.sphere(plants, 'Window sill foliage', [0.18, 0.15, 0.16], [-3.2, 2.48, -4.78], 'leaf2', 12);
   }
 
   function buildAtmosphereFixtures(room, p, mats) {
@@ -902,23 +1044,23 @@
     room.add(fixtures);
 
     // Wall-mounted speaker shelf flush against back wall (z = -4.875)
-    p.box(fixtures, 'Speaker wall shelf', [1.2, 0.09, 0.52], [4.55, 2.05, -4.615], 'woodLight');
-    for (const bx of [4.15, 4.95]) {
-      p.box(fixtures, 'Shelf bracket', [0.07, 0.18, 0.32], [bx, 1.915, -4.715], 'wood');
+    p.box(fixtures, 'Speaker wall shelf', [1.2, 0.09, 0.52], [4.6, 2.55, -4.615], 'woodLight');
+    for (const bx of [4.2, 5.0]) {
+      p.box(fixtures, 'Shelf bracket', [0.07, 0.18, 0.32], [bx, 2.415, -4.715], 'wood');
     }
-    p.box(fixtures, 'Music system', [0.5, 0.3, 0.32], [4.55, 2.245, -4.6], 'wood');
-    p.sphere(fixtures, 'Speaker cone', [0.11, 0.11, 0.025], [4.55, 2.245, -4.435], 'black', 16);
-    p.sphere(fixtures, 'Speaker indicator', [0.024, 0.024, 0.02], [4.74, 2.31, -4.42], 'bulb', 10);
+    p.box(fixtures, 'Music system', [0.5, 0.3, 0.32], [4.6, 2.745, -4.6], 'wood');
+    p.sphere(fixtures, 'Speaker cone', [0.11, 0.11, 0.025], [4.6, 2.745, -4.435], 'black', 16);
+    p.sphere(fixtures, 'Speaker indicator', [0.024, 0.024, 0.02], [4.79, 2.81, -4.42], 'bulb', 10);
 
-    // Pendant lamp mounted cleanly to the lounge ceiling joist above the tea table & L-sofa at (3.1, 6.32, -0.95)
-    p.cylinder(fixtures, 'Pendant cable', 0.018, 0.018, 1.14, [3.1, 5.75, -0.95], 'black', 10);
+    // Pendant lamp mounted cleanly to the lounge ceiling joist above the tea table & L-sofa at (2.95, 6.32, -0.95)
+    p.cylinder(fixtures, 'Pendant cable', 0.018, 0.018, 1.14, [2.95, 5.75, -0.95], 'black', 10);
     const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.46, 0.34, 40, 1, true), mats.shade);
     shade.name = 'Pendant shade';
-    shade.position.set(3.1, 5.18, -0.95);
+    shade.position.set(2.95, 5.18, -0.95);
     shade.castShadow = true;
     fixtures.add(shade);
-    p.cylinder(fixtures, 'Pendant rim', 0.46, 0.46, 0.06, [3.1, 5.0, -0.95], 'woodLight', 32);
-    p.sphere(fixtures, 'Pendant bulb', [0.19, 0.19, 0.19], [3.1, 4.87, -0.95], 'bulb', 18, false, false);
+    p.cylinder(fixtures, 'Pendant rim', 0.46, 0.46, 0.06, [2.95, 5.0, -0.95], 'woodLight', 32);
+    p.sphere(fixtures, 'Pendant bulb', [0.19, 0.19, 0.19], [2.95, 4.87, -0.95], 'bulb', 18, false, false);
 
     // Warm string lights mounted above the sign (y = 6.08 -> 5.48)
     const cablePoints = [];
@@ -960,10 +1102,10 @@
   }
 
   function createLighting(scene, renderer, mats) {
-    const ambient = new THREE.HemisphereLight('#fff8e8', '#7e846d', CONFIG.moods.day.ambientIntensity);
+    const ambient = new THREE.HemisphereLight('#fff9ee', '#8f9682', CONFIG.moods.day.ambientIntensity);
     scene.add(ambient);
 
-    const sun = new THREE.DirectionalLight('#fff1d2', CONFIG.moods.day.sunIntensity);
+    const sun = new THREE.DirectionalLight('#fff2d8', CONFIG.moods.day.sunIntensity);
     sun.position.set(-5, 8.5, 5);
     sun.castShadow = true;
     sun.shadow.mapSize.set(1024, 1024);
@@ -972,10 +1114,10 @@
     sun.shadow.camera.top = 10;
     sun.shadow.camera.bottom = -8;
     sun.shadow.bias = -0.0005;
-    sun.shadow.radius = 4;
+    sun.shadow.radius = 6;
     scene.add(sun);
 
-    const fill = new THREE.PointLight('#e2eddb', CONFIG.moods.day.fillIntensity, 15, 2);
+    const fill = new THREE.PointLight('#e8f0e2', CONFIG.moods.day.fillIntensity, 16, 2);
     fill.position.set(-2.2, 3.4, -2.4);
     scene.add(fill);
 
@@ -983,8 +1125,8 @@
     windowGlow.position.set(-2.2, 3.6, 1.5);
     scene.add(windowGlow);
 
-    const pendantLight = new THREE.PointLight('#ffe2a9', CONFIG.moods.day.pendantIntensity, 13, 2);
-    pendantLight.position.set(3.1, 4.72, -0.95);
+    const pendantLight = new THREE.PointLight('#ffe5b4', CONFIG.moods.day.pendantIntensity, 14, 2);
+    pendantLight.position.set(2.95, 4.72, -0.95);
     pendantLight.castShadow = true;
     pendantLight.shadow.mapSize.set(512, 512);
     pendantLight.shadow.bias = -0.001;
