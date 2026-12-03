@@ -17,8 +17,8 @@
       fov: 40,
       near: 0.1,
       far: 80,
-      homePosition: new THREE.Vector3(10, 7.6, 12),
-      homeTarget: new THREE.Vector3(0, 1.9, -0.25)
+      homePosition: new THREE.Vector3(10.4, 8.2, 13.0),
+      homeTarget: new THREE.Vector3(0, 1.85, -0.35)
     },
     moods: {
       day: {
@@ -119,7 +119,9 @@
     addMat('rugLine', '#c2c4b0', 1.0);
     addMat('black', '#4c4f46', 0.72);
     addMat('brass', '#c49f68', 0.38, { metalness: 0.32 });
-    addMat('glass', '#c8e1df', 0.22, { transparent: true, opacity: 0.45 });
+    addMat('glass', '#c8e1df', 0.2, { transparent: true, opacity: 0.34 });
+    addMat('glassClear', '#d4eae8', 0.18, { transparent: true, opacity: 0.16 });
+    addMat('acLed', '#8ee3c8', 0.3, { emissive: '#6ad9b8', emissiveIntensity: 1.4 });
     addMat('bulb', '#fff3cf', 0.35, { emissive: '#ffcf78', emissiveIntensity: 1.2 });
     addMat('shade', '#e7dcc6', 0.88, { side: THREE.DoubleSide });
     addMat('roseFabric', '#cca08f', 1.0);
@@ -409,24 +411,57 @@
 
     // Back wall (z in [-5.125, -4.875]) with window opening X [-3.95, -0.55], Y [2.1, 4.75]
     p.box(shell, 'Back wall left panel', [2.175, 6.5, 0.25], [-5.0375, 3.25, -5.0], 'wall', false, true);
-    p.box(shell, 'Back wall right panel', [6.55, 6.5, 0.25], [2.725, 3.25, -5.0], 'wall', false, true);
+    p.box(shell, 'Back wall right panel', [6.675, 6.5, 0.25], [2.7875, 3.25, -5.0], 'wall', false, true);
     p.box(shell, 'Back wall under window', [3.4, 2.1, 0.25], [-2.25, 1.05, -5.0], 'wall', false, true);
     p.box(shell, 'Back wall over window', [3.4, 1.75, 0.25], [-2.25, 5.625, -5.0], 'wall', false, true);
 
-    // Left return wall (x in [-6.125, -5.875], z in [-5.0, +0.2]) + crisp cutaway edge caps
-    p.box(shell, 'Left return wall', [0.25, 6.5, 5.2], [-6.0, 3.25, -2.4], 'wall', false, true);
-    p.box(shell, 'Left wall end cap', [0.27, 6.5, 0.06], [-6.0, 3.25, 0.23], 'trim', false, true);
-    p.box(shell, 'Back wall end cap', [0.06, 6.5, 0.27], [6.03, 3.25, -5.0], 'trim', false, true);
+    // Left wall (x = -6.0, z in [-5.125, +4.125]) with solid lounge/art bay and 2 tall front-left windows
+    p.box(shell, 'Left wall solid section', [0.25, 6.5, 4.425], [-6.0, 3.25, -2.9125], 'wall', false, true);
+    p.box(shell, 'Left wall under windows', [0.25, 1.35, 4.825], [-6.0, 0.675, 1.7125], 'wall', false, true);
+    p.box(shell, 'Left wall over windows', [0.25, 1.65, 4.825], [-6.0, 5.675, 1.7125], 'wall', false, true);
+    p.box(shell, 'Left wall mid pier', [0.25, 3.5, 0.3], [-6.0, 3.1, 1.55], 'wall', false, true);
+    p.box(shell, 'Left wall front pier', [0.25, 3.5, 0.425], [-6.0, 3.1, 3.9125], 'wall', false, true);
 
-    // Flush skirting boards along interior faces
-    p.box(shell, 'Back skirting', [11.875, 0.22, 0.08], [0.0625, 0.11, -4.835], 'woodLight', false, true);
-    p.box(shell, 'Left skirting', [0.08, 0.22, 5.075], [-5.835, 0.11, -2.3375], 'woodLight', false, true);
+    // Right wall (x = +6.0, z in [-5.125, +4.125]) with 3 wide panoramic windows
+    p.box(shell, 'Right wall under windows', [0.25, 1.35, 9.25], [6.0, 0.675, -0.5], 'wall', false, true);
+    p.box(shell, 'Right wall over windows', [0.25, 1.55, 9.25], [6.0, 5.725, -0.5], 'wall', false, true);
+    p.box(shell, 'Right wall back pier', [0.25, 3.6, 0.975], [6.0, 3.15, -4.6375], 'wall', false, true);
+    p.box(shell, 'Right wall mid pier 1', [0.25, 3.6, 0.4], [6.0, 3.15, -1.55], 'wall', false, true);
+    p.box(shell, 'Right wall mid pier 2', [0.25, 3.6, 0.4], [6.0, 3.15, 1.25], 'wall', false, true);
+    p.box(shell, 'Right wall front pier', [0.25, 3.6, 0.475], [6.0, 3.15, 3.8875], 'wall', false, true);
 
-    // Cutaway ceiling perimeter beams + open joists grounding ceiling fan & pendant lamp
-    p.box(shell, 'Ceiling perimeter back beam', [12.15, 0.18, 0.3], [-0.06, 6.41, -4.85], 'woodLight', true, true);
-    p.box(shell, 'Ceiling perimeter left beam', [0.3, 0.18, 5.2], [-5.85, 6.41, -2.4], 'woodLight', true, true);
-    p.box(shell, 'Left ceiling joist', [0.22, 0.18, 5.15], [-3.6, 6.41, -2.275], 'woodLight', true, true);
-    p.box(shell, 'Lounge ceiling joist', [0.22, 0.18, 5.15], [2.95, 6.41, -2.275], 'woodLight', true, true);
+    // Front wall (z = +4.0, x in [-6.125, +6.125]) with wide open entrance (X [-1.3, +1.3]) & 2 wide flanking windows
+    p.box(shell, 'Front wall over entrance', [2.6, 1.75, 0.25], [0, 5.625, 4.0], 'wall', false, true);
+    p.box(shell, 'Front wall left under window', [4.825, 1.35, 0.25], [-3.7125, 0.675, 4.0], 'wall', false, true);
+    p.box(shell, 'Front wall left over window', [4.825, 1.65, 0.25], [-3.7125, 5.675, 4.0], 'wall', false, true);
+    p.box(shell, 'Front wall left corner pier', [0.775, 3.5, 0.25], [-5.7375, 3.1, 4.0], 'wall', false, true);
+    p.box(shell, 'Front wall entrance left pier', [0.45, 3.5, 0.25], [-1.525, 3.1, 4.0], 'wall', false, true);
+
+    p.box(shell, 'Front wall right under window', [4.825, 1.35, 0.25], [3.7125, 0.675, 4.0], 'wall', false, true);
+    p.box(shell, 'Front wall right over window', [4.825, 1.65, 0.25], [3.7125, 5.675, 4.0], 'wall', false, true);
+    p.box(shell, 'Front wall entrance right pier', [0.45, 3.5, 0.25], [1.525, 3.1, 4.0], 'wall', false, true);
+    p.box(shell, 'Front wall right corner pier', [0.775, 3.5, 0.25], [5.7375, 3.1, 4.0], 'wall', false, true);
+
+    // Open entrance portal trim & welcoming threshold mat
+    p.box(shell, 'Entrance portal left jamb', [0.1, 4.75, 0.3], [-1.28, 2.375, 4.0], 'woodLight', false, true);
+    p.box(shell, 'Entrance portal right jamb', [0.1, 4.75, 0.3], [1.28, 2.375, 4.0], 'woodLight', false, true);
+    p.box(shell, 'Entrance portal header', [2.66, 0.12, 0.32], [0, 4.71, 4.0], 'woodLight', false, true);
+    p.box(shell, 'Entrance welcome mat', [2.05, 0.018, 1.05], [0, 0.009, 3.25], 'sageFabric', false, true);
+
+    // Flush skirting boards along all 4 interior walls
+    p.box(shell, 'Back skirting', [11.75, 0.22, 0.08], [0, 0.11, -4.835], 'woodLight', false, true);
+    p.box(shell, 'Left skirting', [0.08, 0.22, 8.75], [-5.835, 0.11, -0.5], 'woodLight', false, true);
+    p.box(shell, 'Right skirting', [0.08, 0.22, 8.75], [5.835, 0.11, -0.5], 'woodLight', false, true);
+    p.box(shell, 'Front left skirting', [4.575, 0.22, 0.08], [-3.5875, 0.11, 3.835], 'woodLight', false, true);
+    p.box(shell, 'Front right skirting', [4.575, 0.22, 0.08], [3.5875, 0.11, 3.835], 'woodLight', false, true);
+
+    // Complete 4-wall ceiling perimeter beams + full-span open joists grounding pendant lamp & airflow
+    p.box(shell, 'Ceiling perimeter back beam', [12.0, 0.18, 0.3], [0, 6.41, -4.85], 'woodLight', true, true);
+    p.box(shell, 'Ceiling perimeter front beam', [12.0, 0.18, 0.3], [0, 6.41, 3.85], 'woodLight', true, true);
+    p.box(shell, 'Ceiling perimeter left beam', [0.3, 0.18, 9.0], [-5.85, 6.41, -0.5], 'woodLight', true, true);
+    p.box(shell, 'Ceiling perimeter right beam', [0.3, 0.18, 9.0], [5.85, 6.41, -0.5], 'woodLight', true, true);
+    p.box(shell, 'Left ceiling joist', [0.22, 0.18, 8.7], [-3.6, 6.41, -0.5], 'woodLight', true, true);
+    p.box(shell, 'Lounge ceiling joist', [0.22, 0.18, 8.7], [2.95, 6.41, -0.5], 'woodLight', true, true);
   }
 
   function buildWindowAndGarden(room, p) {
@@ -461,7 +496,7 @@
     p.box(openSash, 'Open sash crossbar', [1.38, 0.055, 0.08], [0.76, 0, 0.01], 'trim');
     p.box(openSash, 'Window latch handle', [0.04, 0.14, 0.07], [1.44, -0.06, 0.08], 'brass');
 
-    // Exterior planter & taller garden foliage backdrop behind the window
+    // Exterior planter & taller garden foliage backdrop behind the back window
     p.box(winGroup, 'Exterior planter trough', [3.7, 0.35, 0.55], [-2.25, 1.92, -5.42], 'wood', false, true);
     p.box(winGroup, 'Garden backdrop panel', [4.2, 3.2, 0.08], [-2.25, 3.4, -5.85], 'skyBackdrop', false, false);
     p.box(winGroup, 'Garden hedge base', [3.9, 1.25, 0.25], [-2.25, 2.55, -5.65], 'greenLight', false, false);
@@ -477,6 +512,62 @@
         false
       );
     }
+
+    // Reusable multi-pane window builder for the left, right, and front walls
+    function addWallWindow(axis, wallPos, centerAlong, yBottom, span, height, panes, glassMat, sillOutSign) {
+      const wg = new THREE.Group();
+      wg.name = 'WallWindow';
+      const yCenter = yBottom + height / 2;
+      const frameD = 0.22;
+      const frameT = 0.1;
+
+      if (axis === 'x') {
+        p.box(wg, 'Window top frame', [frameD, frameT, span + 0.08], [wallPos, yBottom + height - frameT / 2, centerAlong], 'trim', false, true);
+        p.box(wg, 'Window sill', [0.34, 0.12, span + 0.16], [wallPos - sillOutSign * 0.04, yBottom + 0.04, centerAlong], 'woodLight', false, true);
+        p.box(wg, 'Window jamb A', [frameD, height, frameT], [wallPos, yCenter, centerAlong - span / 2 + frameT / 2], 'trim', false, true);
+        p.box(wg, 'Window jamb B', [frameD, height, frameT], [wallPos, yCenter, centerAlong + span / 2 - frameT / 2], 'trim', false, true);
+        p.box(wg, 'Window glass', [0.03, height - 0.18, span - 0.16], [wallPos, yCenter, centerAlong], glassMat, false, false);
+        p.box(wg, 'Window transom bar', [0.1, 0.055, span - 0.12], [wallPos, yBottom + height * 0.66, centerAlong], 'trim', false, false);
+        for (let i = 1; i < panes; i++) {
+          const zM = centerAlong - span / 2 + (span / panes) * i;
+          p.box(wg, 'Window mullion', [0.12, height - 0.16, 0.06], [wallPos, yCenter, zM], 'trim', false, false);
+        }
+      } else {
+        p.box(wg, 'Window top frame', [span + 0.08, frameT, frameD], [centerAlong, yBottom + height - frameT / 2, wallPos], 'trim', false, true);
+        p.box(wg, 'Window sill', [span + 0.16, 0.12, 0.34], [centerAlong, yBottom + 0.04, wallPos - sillOutSign * 0.04], 'woodLight', false, true);
+        p.box(wg, 'Window jamb A', [frameT, height, frameD], [centerAlong - span / 2 + frameT / 2, yCenter, wallPos], 'trim', false, true);
+        p.box(wg, 'Window jamb B', [frameT, height, frameD], [centerAlong + span / 2 - frameT / 2, yCenter, wallPos], 'trim', false, true);
+        p.box(wg, 'Window glass', [span - 0.16, height - 0.18, 0.03], [centerAlong, yCenter, wallPos], glassMat, false, false);
+        p.box(wg, 'Window transom bar', [span - 0.12, 0.055, 0.1], [centerAlong, yBottom + height * 0.66, wallPos], 'trim', false, false);
+        for (let i = 1; i < panes; i++) {
+          const xM = centerAlong - span / 2 + (span / panes) * i;
+          p.box(wg, 'Window mullion', [0.06, height - 0.16, 0.12], [xM, yCenter, wallPos], 'trim', false, false);
+        }
+      }
+
+      winGroup.add(wg);
+    }
+
+    // Left wall: 2 tall sunlit windows (Z [-0.7, 1.4] and [1.7, 3.7]) + exterior greenery trough
+    addWallWindow('x', -6.0, 0.35, 1.35, 2.1, 3.5, 2, 'glass', -1);
+    addWallWindow('x', -6.0, 2.7, 1.35, 2.0, 3.5, 2, 'glass', -1);
+    p.box(winGroup, 'Left exterior planter', [0.46, 0.34, 4.3], [-6.42, 1.18, 1.5], 'wood', false, true);
+    for (let i = 0; i < 6; i++) {
+      p.sphere(winGroup, 'Left exterior shrub', [0.24, 0.32 + (i % 2) * 0.14, 0.36], [-6.42, 1.54, -0.3 + i * 0.72], i % 2 ? 'leaf' : 'green', 12, false, false);
+    }
+
+    // Right wall: 3 panoramic clear-glass windows spanning the lounge (Z [-4.15, -1.75], [-1.35, 1.05], [1.45, 3.65])
+    addWallWindow('x', 6.0, -2.95, 1.35, 2.4, 3.6, 2, 'glassClear', 1);
+    addWallWindow('x', 6.0, -0.15, 1.35, 2.4, 3.6, 2, 'glassClear', 1);
+    addWallWindow('x', 6.0, 2.55, 1.35, 2.2, 3.6, 2, 'glassClear', 1);
+    p.box(winGroup, 'Right exterior planter', [0.44, 0.3, 7.6], [6.4, 1.15, -0.25], 'wood', false, true);
+    for (let i = 0; i < 10; i++) {
+      p.sphere(winGroup, 'Right exterior shrub', [0.22, 0.28 + (i % 3) * 0.1, 0.36], [6.4, 1.46, -3.65 + i * 0.76], i % 2 ? 'leaf2' : 'leaf', 12, false, false);
+    }
+
+    // Front wall: 2 wide multi-pane windows flanking the open entrance (X [-5.35, -1.75] and [1.75, 5.35])
+    addWallWindow('z', 4.0, -3.55, 1.35, 3.6, 3.5, 3, 'glassClear', 1);
+    addWallWindow('z', 4.0, 3.55, 1.35, 3.6, 3.5, 3, 'glassClear', 1);
   }
 
   function buildWallSign(room, p) {
@@ -1085,19 +1176,40 @@
       p.sphere(fixtures, 'String light bulb', [0.1, 0.1, 0.1], [x, y - 0.15, -4.62], 'bulb', 12, false, false);
     }
 
-    // Ceiling fan mounted cleanly to the left ceiling joist at (-3.6, 6.32, -0.95)
-    const fanGroup = new THREE.Group();
-    fanGroup.name = 'CeilingFan';
-    fanGroup.position.set(-3.6, 0, -0.95);
-    fixtures.add(fanGroup);
+    // Split AC indoor unit mounted high on the back-right wall above the speaker shelf
+    const acGroup = new THREE.Group();
+    acGroup.name = 'ACVentilationUnit';
+    acGroup.position.set(4.55, 5.32, -4.68);
+    fixtures.add(acGroup);
 
-    p.cylinder(fanGroup, 'Fan stem', 0.035, 0.035, 0.64, [0, 6.0, 0], 'black', 12);
-    p.cylinder(fanGroup, 'Fan hub', 0.22, 0.22, 0.18, [0, 5.66, 0], 'woodLight', 20);
-    for (let i = 0; i < 3; i++) {
-      const bladePivot = new THREE.Group();
-      bladePivot.rotation.y = i * ((Math.PI * 2) / 3);
-      p.box(bladePivot, 'Ceiling fan blade', [1.35, 0.05, 0.25], [0.7, 5.68, 0], 'wood');
-      fanGroup.add(bladePivot);
+    p.box(acGroup, 'AC main body', [2.15, 0.56, 0.38], [0, 0, 0], 'trim');
+    p.box(acGroup, 'AC curved front fascia', [2.08, 0.38, 0.06], [0, 0.06, 0.195], 'linen');
+    p.box(acGroup, 'AC top intake slot', [1.85, 0.04, 0.2], [0, 0.285, -0.02], 'black');
+    p.box(acGroup, 'AC air outlet cavity', [1.84, 0.1, 0.09], [0, -0.2, 0.155], 'black');
+    const acVane = p.box(acGroup, 'AC airflow deflector vane', [1.82, 0.03, 0.11], [0, -0.22, 0.18], 'trim');
+    acVane.rotation.x = 0.42;
+    p.sphere(acGroup, 'AC status LED', [0.024, 0.024, 0.018], [0.82, 0.04, 0.23], 'acLed', 10, false, false);
+    const acDisplay = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.28, 0.12),
+      new THREE.MeshBasicMaterial({
+        map: createSignTexture(['22°C'], { width: 256, height: 128, bg: '#3e443d', edge: '#6d756b', title: '#9ef0d6' })
+      })
+    );
+    acDisplay.name = 'AC temperature display';
+    acDisplay.position.set(0.62, 0.04, 0.228);
+    acGroup.add(acDisplay);
+
+    // Cross-ventilation fresh-air grille mounted high on the left wall
+    const ventGroup = new THREE.Group();
+    ventGroup.name = 'VentilationGrille';
+    ventGroup.position.set(-5.85, 5.38, -2.35);
+    fixtures.add(ventGroup);
+
+    p.box(ventGroup, 'Vent outer frame', [0.06, 0.56, 1.1], [0, 0, 0], 'trim');
+    p.box(ventGroup, 'Vent recessed duct', [0.07, 0.42, 0.96], [0.01, 0, 0], 'black');
+    for (let i = -2; i <= 2; i++) {
+      const louver = p.box(ventGroup, 'Ventilation louver', [0.05, 0.028, 0.92], [0.03, i * 0.075, 0], 'linen');
+      louver.rotation.z = -0.35;
     }
   }
 
@@ -1200,8 +1312,8 @@
     controls.target.copy(CONFIG.camera.homeTarget);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
-    controls.minDistance = 8;
-    controls.maxDistance = 21;
+    controls.minDistance = 5;
+    controls.maxDistance = 23;
     controls.minPolarAngle = 0.38;
     controls.maxPolarAngle = Math.PI * 0.47;
     controls.minAzimuthAngle = -Math.PI * 0.48;
